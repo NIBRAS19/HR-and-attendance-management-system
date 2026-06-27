@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HRPro UAE — HR & Attendance Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f2f7;--white:#ffffff;--dark:#111827;--mid:#374151;--muted:#6b7280;
+  --border:#e5e9f0;--border2:#d1d9e6;
+  --blue:#1d4ed8;--blue2:#2563eb;--blue-bg:#eff6ff;--blue-light:#f0f6ff;
+  --green:#059669;--green-bg:#ecfdf5;
+  --amber:#d97706;--amber-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --teal:#0891b2;--teal-bg:#e0f2fe;
+  --navy:#1e3a5f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);display:flex;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.sb-logo{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.sb-logo-mark{display:flex;align-items:center;gap:9px;margin-bottom:4px;}
+.sb-logo-icon{width:32px;height:32px;background:var(--blue2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+.sb-logo-text{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#fff;}
+.sb-logo-sub{font-size:0.62rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;}
+.sb-section{padding:12px 10px 4px;}
+.sb-sec-label{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0 6px;margin-bottom:4px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:500;transition:all 0.15s;}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85);}
+.sb-item.active{background:rgba(29,78,216,0.35);color:#fff;}
+.sb-item-icon{font-size:0.88rem;width:18px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:0.58rem;padding:2px 5px;border-radius:10px;font-weight:700;}
+.sb-bottom{margin-top:auto;padding:14px 10px;border-top:1px solid rgba(255,255,255,0.07);}
+.sb-user{display:flex;align-items:center;gap:9px;}
+.sb-user-av{width:30px;height:30px;border-radius:50%;background:var(--blue2);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-user-name{font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.85);}
+.sb-user-role{font-size:0.62rem;color:rgba(255,255,255,0.35);}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.tb-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+.tb-right{display:flex;align-items:center;gap:10px;}
+.tb-date{font-size:0.78rem;color:var(--muted);background:var(--bg);padding:5px 12px;border-radius:8px;border:1px solid var(--border);}
+.tb-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;color:var(--mid);transition:all 0.15s;}
+.tb-btn:hover{background:var(--bg);}
+.tb-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);}
+.tb-btn.primary:hover{background:var(--blue2);}
+.content{flex:1;overflow-y:auto;padding:24px;}
+
+/* ── VIEWS ── */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.blue::before{background:var(--blue);}
+.stat-card.green::before{background:var(--green);}
+.stat-card.amber::before{background:var(--amber);}
+.stat-card.red::before{background:var(--red);}
+.stat-card.purple::before{background:var(--purple);}
+.stat-card.teal::before{background:var(--teal);}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px;}
+.si-blue{background:var(--blue-bg);}
+.si-green{background:var(--green-bg);}
+.si-amber{background:var(--amber-bg);}
+.si-red{background:var(--red-bg);}
+.si-purple{background:var(--purple-bg);}
+.si-teal{background:var(--teal-bg);}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:700;line-height:1;margin-bottom:4px;}
+.stat-l{font-size:0.75rem;color:var(--muted);}
+.stat-trend{font-size:0.7rem;margin-top:6px;}
+.trend-up{color:var(--green);}
+.trend-down{color:var(--red);}
+
+/* ── TABLE ── */
+.table-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.tc-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.tc-title{font-size:0.92rem;font-weight:600;}
+.tc-actions{display:flex;gap:8px;align-items:center;}
+.search-input{border:1px solid var(--border2);border-radius:8px;padding:7px 12px;font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--dark);outline:none;width:200px;transition:border-color 0.2s;}
+.search-input:focus{border-color:var(--blue);}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--bg);padding:10px 16px;font-size:0.7rem;font-weight:600;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;}
+td{padding:12px 16px;font-size:0.82rem;border-bottom:1px solid var(--bg);vertical-align:middle;}
+tr:last-child td{border:none;}
+tr:hover td{background:#fafbff;}
+.emp-cell{display:flex;align-items:center;gap:10px;}
+.emp-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;}
+.emp-name{font-weight:600;font-size:0.83rem;}
+.emp-id{font-size:0.7rem;color:var(--muted);}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:0.7rem;font-weight:600;}
+.pill-active{background:var(--green-bg);color:#065f46;}
+.pill-inactive{background:var(--bg);color:var(--muted);}
+.pill-present{background:var(--green-bg);color:#065f46;}
+.pill-absent{background:var(--red-bg);color:#991b1b;}
+.pill-late{background:var(--amber-bg);color:#92400e;}
+.pill-leave{background:var(--blue-bg);color:var(--blue);}
+.pill-approved{background:var(--green-bg);color:#065f46;}
+.pill-pending{background:var(--amber-bg);color:#92400e;}
+.pill-rejected{background:var(--red-bg);color:#991b1b;}
+.act-btn{padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;cursor:pointer;color:var(--mid);transition:all 0.15s;}
+.act-btn:hover{background:var(--bg);}
+.act-btn.blue{color:var(--blue);border-color:#bcd2f7;}
+.act-btn.blue:hover{background:var(--blue-bg);}
+.act-btn.green{color:var(--green);border-color:#a7f3d0;}
+.act-btn.green:hover{background:var(--green-bg);}
+.act-btn.red{color:var(--red);border-color:#fca5a5;}
+.act-btn.red:hover{background:var(--red-bg);}
+
+/* ── ATTENDANCE CLOCK ── */
+.clock-panel{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}
+.clock-grid{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;}
+.clock-display{text-align:center;}
+.clock-time{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--dark);letter-spacing:-0.02em;line-height:1;}
+.clock-date{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+.clock-btns{display:flex;flex-direction:column;gap:10px;}
+.clock-btn{padding:12px 24px;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.clock-in-btn{background:var(--green);color:#fff;}
+.clock-in-btn:hover{opacity:0.88;}
+.clock-out-btn{background:var(--red);color:#fff;}
+.clock-out-btn:hover{opacity:0.88;}
+.clock-break-btn{background:var(--amber-bg);color:var(--amber);border:1px solid #fcd34d;}
+.clock-break-btn:hover{background:#fef3c7;}
+.today-attendance{display:flex;gap:16px;flex-wrap:wrap;}
+.ta-item{background:var(--bg);border-radius:10px;padding:14px 18px;text-align:center;flex:1;min-width:100px;}
+.ta-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:3px;}
+.ta-label{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+
+/* ── FORMS ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;animation:mIn 0.25s ease;}
+@keyframes mIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+.modal-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--bg);}
+.modal-body{padding:20px 24px;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fg label{font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);}
+.fg input,.fg select,.fg textarea{border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--dark);background:var(--bg);outline:none;transition:border-color 0.2s;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:#fff;}
+.fg textarea{resize:none;height:70px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+.btn-cancel{padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.82rem;cursor:pointer;color:var(--mid);}
+.btn-submit{padding:9px 20px;border-radius:8px;border:none;background:var(--blue);color:#fff;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-submit:hover{background:var(--blue2);}
+.btn-submit.green{background:var(--green);}
+.btn-submit.red{background:var(--red);}
+
+/* ── PAYROLL ── */
+.payslip{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;max-width:680px;}
+.ps-header{background:var(--navy);padding:24px 28px;color:#fff;}
+.ps-company{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:4px;}
+.ps-sub{font-size:0.75rem;color:rgba(255,255,255,0.55);}
+.ps-title{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:14px;margin-bottom:4px;}
+.ps-period{font-size:0.88rem;color:rgba(255,255,255,0.85);}
+.ps-body{padding:24px 28px;}
+.ps-emp-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.ps-field{display:flex;flex-direction:column;gap:3px;}
+.ps-field-label{font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+.ps-field-val{font-size:0.85rem;font-weight:500;}
+.ps-earnings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.ps-section-title{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.ps-line{display:flex;justify-content:space-between;padding:5px 0;font-size:0.82rem;}
+.ps-line-label{color:var(--mid);}
+.ps-line-val{font-weight:500;}
+.ps-total-row{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:14px 16px;border-radius:10px;margin-top:16px;}
+.ps-total-label{font-weight:600;}
+.ps-total-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;}
+.ps-footer{padding:16px 28px;border-top:1px solid var(--border);background:var(--bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ps-note{font-size:0.72rem;color:var(--muted);}
+.uae-law-box{background:var(--blue-light);border:1px solid #bcd2f7;border-radius:10px;padding:14px 16px;margin-bottom:20px;}
+.uae-law-title{font-size:0.75rem;font-weight:700;color:var(--blue);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.uae-law-items{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.uae-law-item{font-size:0.75rem;color:var(--mid);display:flex;gap:6px;}
+.uae-law-item::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;}
+
+/* ── LEAVE CALENDAR ── */
+.leave-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.ls-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+.ls-n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:3px;}
+.ls-l{font-size:0.72rem;color:var(--muted);}
+.ls-used{font-size:0.7rem;color:var(--muted);margin-top:2px;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;font-size:0.82rem;z-index:999;transform:translateY(60px);opacity:0;transition:all 0.3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ── REPORTS ── */
+.report-tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:5px;flex-wrap:wrap;}
+.report-tab{padding:9px 16px;border-radius:8px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;color:var(--muted);transition:all 0.2s;white-space:nowrap;}
+.report-tab:hover{background:var(--bg);color:var(--dark);}
+.report-tab.active{background:var(--blue);color:#fff;font-weight:600;}
+.report-content{display:none;}
+.report-content.active{display:block;}
+.chart-container{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;}
+.chart-title{font-size:0.88rem;font-weight:600;margin-bottom:16px;}
+.chart-bars{display:flex;flex-direction:column;gap:10px;}
+.chart-bar-row{display:flex;align-items:center;gap:12px;}
+.chart-bar-label{font-size:0.75rem;color:var(--mid);min-width:100px;text-align:right;}
+.chart-bar-track{flex:1;height:28px;background:var(--bg);border-radius:8px;overflow:hidden;position:relative;}
+.chart-bar-fill{height:100%;border-radius:8px;transition:width 0.8s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:0.68rem;font-weight:600;color:#fff;min-width:fit-content;}
+.chart-bar-value{font-size:0.78rem;font-weight:600;min-width:60px;text-align:right;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--mid);}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.export-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* ── SETTINGS ── */
+.settings-layout{display:flex;gap:20px;min-height:500px;}
+.settings-nav{width:200px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:8px;flex-shrink:0;height:fit-content;}
+.settings-nav-item{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:0.82rem;font-weight:500;color:var(--muted);transition:all 0.15s;}
+.settings-nav-item:hover{background:var(--bg);color:var(--dark);}
+.settings-nav-item.active{background:var(--blue-bg);color:var(--blue);font-weight:600;}
+.settings-nav-icon{font-size:0.9rem;width:20px;text-align:center;}
+.settings-panel{flex:1;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;display:none;}
+.settings-panel.active{display:block;}
+.settings-section-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:4px;}
+.settings-section-desc{font-size:0.75rem;color:var(--muted);margin-bottom:16px;}
+.settings-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.settings-field{display:flex;flex-direction:column;gap:5px;}
+.settings-field label{font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);}
+.settings-field input,.settings-field select,.settings-field textarea{border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--dark);background:var(--bg);outline:none;transition:border-color 0.2s;width:100%;}
+.settings-field input:focus,.settings-field select:focus{border-color:var(--blue);background:#fff;}
+.settings-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+.toggle-switch{position:relative;width:42px;height:24px;flex-shrink:0;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:var(--border2);border-radius:24px;cursor:pointer;transition:0.3s;}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;}
+.toggle-switch input:checked+.toggle-slider{background:var(--blue);}
+.toggle-switch input:checked+.toggle-slider::before{transform:translateX(18px);}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bg);}
+.toggle-info{flex:1;}
+.toggle-title{font-size:0.82rem;font-weight:500;}
+.toggle-desc{font-size:0.72rem;color:var(--muted);}
+.dept-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;font-size:0.78rem;font-weight:600;margin:4px;cursor:default;}
+.dept-tag .remove-dept{cursor:pointer;opacity:0.6;font-size:0.7rem;}
+.dept-tag .remove-dept:hover{opacity:1;}
+
+/* ── WPS ── */
+.wps-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:0.7rem;font-weight:600;}
+.wps-draft{background:#f3f4f6;color:#6b7280;}
+.wps-submitted{background:var(--blue-bg);color:var(--blue);}
+.wps-processed{background:var(--green-bg);color:#065f46;}
+.payroll-actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.payroll-month-nav{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.payroll-month-nav button{padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--white);font-family:'DM Sans',sans-serif;font-size:0.78rem;cursor:pointer;transition:all 0.15s;}
+.payroll-month-nav button:hover{background:var(--bg);}
+.payroll-month-label{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;min-width:180px;text-align:center;}
+.sif-preview{background:var(--dark);color:#a5f3bc;border-radius:12px;padding:20px;font-family:'Courier New',monospace;font-size:0.72rem;line-height:1.8;overflow-x:auto;margin-top:16px;position:relative;white-space:pre;}
+.sif-preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.sif-preview-title{color:#fff;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;}
+.sif-copy-btn{padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font-family:'DM Sans',sans-serif;font-size:0.72rem;cursor:pointer;}
+.sif-copy-btn:hover{background:rgba(255,255,255,0.1);}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark"><div class="sb-logo-icon">👥</div><span class="sb-logo-text">HRPro UAE</span></div>
+    <div class="sb-logo-sub">Labour Law Compliant</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-sec-label">Main</div>
+    <div class="sb-item active" onclick="showView('dashboard',this)"><span class="sb-item-icon">📊</span>Dashboard</div>
+    <div class="sb-item" onclick="showView('employees',this)"><span class="sb-item-icon">👤</span>Employees</div>
+    <div class="sb-item" onclick="showView('attendance',this)"><span class="sb-item-icon">⏰</span>Attendance</div>
+    <div class="sb-item" onclick="showView('leave',this)"><span class="sb-item-icon">🏖️</span>Leave Management<span class="sb-badge">3</span></div>
+    <div class="sb-item" onclick="showView('payroll',this)"><span class="sb-item-icon">💰</span>Payroll & WPS</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-sec-label">Compliance</div>
+    <div class="sb-item" onclick="showView('uaelaw',this)"><span class="sb-item-icon">🇦🇪</span>UAE Labour Law</div>
+    <div class="sb-item" onclick="showView('reports',this)"><span class="sb-item-icon">📋</span>Reports</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-sec-label">System</div>
+    <div class="sb-item" onclick="showView('settings',this)"><span class="sb-item-icon">⚙️</span>Settings</div>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-user-av">HR</div>
+      <div><div class="sb-user-name">HR Manager</div><div class="sb-user-role">Admin · Al Noor LLC</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="tb-title" id="tb-title">Dashboard</div>
+    <div class="tb-right">
+      <div class="tb-date" id="tb-date"></div>
+      <button class="tb-btn" onclick="showToast('Notifications — 3 pending leave requests')">🔔 3</button>
+      <button class="tb-btn primary" onclick="openModal('add-employee')">+ Add Employee</button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="view active" id="view-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card blue"><div class="stat-icon si-blue">👥</div><div class="stat-n" id="ds-total">0</div><div class="stat-l">Total Employees</div></div>
+        <div class="stat-card green"><div class="stat-icon si-green">✅</div><div class="stat-n" id="ds-present">0</div><div class="stat-l">Present Today</div><div class="stat-trend trend-up" id="ds-present-pct"></div></div>
+        <div class="stat-card amber"><div class="stat-icon si-amber">🏖️</div><div class="stat-n" id="ds-leave">0</div><div class="stat-l">On Leave Today</div></div>
+        <div class="stat-card red"><div class="stat-icon si-red">❌</div><div class="stat-n" id="ds-absent">0</div><div class="stat-l">Absent Today</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="stat-card purple"><div class="stat-icon si-purple">💰</div><div class="stat-n" id="ds-payroll">AED 0</div><div class="stat-l">Monthly Payroll</div></div>
+        <div class="stat-card teal"><div class="stat-icon si-teal">⏰</div><div class="stat-n" id="ds-late">0</div><div class="stat-l">Late Arrivals Today</div></div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header"><span class="tc-title">Today's Attendance</span><span style="font-size:0.78rem;color:var(--muted);" id="today-label"></span></div>
+        <table><thead><tr><th>Employee</th><th>Department</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody id="today-attendance-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ═══ EMPLOYEES ═══ -->
+    <div class="view" id="view-employees">
+      <div class="table-card">
+        <div class="tc-header">
+          <span class="tc-title">All Employees</span>
+          <div class="tc-actions">
+            <input class="search-input" type="text" placeholder="Search employees..." oninput="searchEmployees(this.value)"/>
+            <button class="tb-btn primary" onclick="openModal('add-employee')">+ Add Employee</button>
+          </div>
+        </div>
+        <table><thead><tr><th>Employee</th><th>Designation</th><th>Department</th><th>Nationality</th><th>Visa Expiry</th><th>Basic Salary</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="emp-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ═══ ATTENDANCE ═══ -->
+    <div class="view" id="view-attendance">
+      <div class="clock-panel">
+        <div class="clock-grid">
+          <div class="clock-display">
+            <div class="clock-time" id="live-clock">00:00:00</div>
+            <div class="clock-date" id="live-date"></div>
+          </div>
+          <div class="today-attendance">
+            <div class="ta-item"><div class="ta-val" id="ta-checkin">--:--</div><div class="ta-label">Check In</div></div>
+            <div class="ta-item"><div class="ta-val" id="ta-checkout">--:--</div><div class="ta-label">Check Out</div></div>
+            <div class="ta-item"><div class="ta-val" id="ta-hours">0h 0m</div><div class="ta-label">Hours Today</div></div>
+            <div class="ta-item"><div class="ta-val" id="ta-break">0m</div><div class="ta-label">Break Time</div></div>
+          </div>
+          <div class="clock-btns">
+            <button class="clock-btn clock-in-btn" id="btn-checkin" onclick="clockIn()">✓ Clock In</button>
+            <button class="clock-btn clock-break-btn" id="btn-break" onclick="clockBreak()" disabled>☕ Break</button>
+            <button class="clock-btn clock-out-btn" id="btn-checkout" onclick="clockOut()" disabled>⏹ Clock Out</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header">
+          <span class="tc-title">Attendance Log — This Month</span>
+          <div class="tc-actions">
+            <select class="search-input" style="width:160px;" onchange="filterAttendance(this.value)">
+              <option value="">All Employees</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+              <option value="late">Late</option>
+            </select>
+            <button class="tb-btn" onclick="exportAttendanceCSV()">📥 Export</button>
+          </div>
+        </div>
+        <table><thead><tr><th>Employee</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Total Hours</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody id="att-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ═══ LEAVE ═══ -->
+    <div class="view" id="view-leave">
+      <div class="leave-summary">
+        <div class="ls-item"><div class="ls-n" style="color:var(--amber)">3</div><div class="ls-l">Pending Requests</div></div>
+        <div class="ls-item"><div class="ls-n" style="color:var(--green)">12</div><div class="ls-l">Approved (This Year)</div></div>
+        <div class="ls-item"><div class="ls-n" style="color:var(--blue)">30</div><div class="ls-l">Annual Leave Balance</div><div class="ls-used">UAE Law: 30 days/yr</div></div>
+        <div class="ls-item"><div class="ls-n" style="color:var(--red)">2</div><div class="ls-l">Rejected</div></div>
+      </div>
+      <div class="table-card" style="margin-bottom:16px;">
+        <div class="tc-header">
+          <span class="tc-title">Leave Requests</span>
+          <button class="tb-btn primary" onclick="openModal('apply-leave')">+ Apply Leave</button>
+        </div>
+        <table><thead><tr><th>Employee</th><th>Leave Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="leave-tbody"></tbody></table>
+      </div>
+      <div class="table-card">
+        <div class="tc-header"><span class="tc-title">UAE Labour Law — Leave Entitlements</span></div>
+        <table><thead><tr><th>Leave Type</th><th>Entitlement</th><th>Legal Reference</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Annual Leave</b></td><td>30 calendar days/year (after 1 year)</td><td>Article 29</td><td>2 days/month for first year employees</td></tr>
+          <tr><td><b>Sick Leave</b></td><td>90 days/year (15 paid + 30 half + 45 unpaid)</td><td>Article 31</td><td>Medical certificate required after 2 days</td></tr>
+          <tr><td><b>Maternity Leave</b></td><td>60 days (45 full pay + 15 half pay)</td><td>Article 30</td><td>Additional 45 days unpaid for illness</td></tr>
+          <tr><td><b>Paternity Leave</b></td><td>5 days within 6 months of birth</td><td>Article 32</td><td>New UAE labour law 2022</td></tr>
+          <tr><td><b>Study Leave</b></td><td>10 days/year (exam period)</td><td>Article 37</td><td>For accredited UAE institutions only</td></tr>
+          <tr><td><b>Hajj Leave</b></td><td>30 days unpaid (once in service)</td><td>Article 29</td><td>One time per employment</td></tr>
+          <tr><td><b>Bereavement Leave</b></td><td>3–5 days paid</td><td>Article 32</td><td>5 days for spouse, 3 days for parent/child</td></tr>
+          <tr><td><b>Public Holidays</b></td><td>As per UAE government declaration</td><td>Article 73</td><td>New Year, Eid, National Day etc.</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- ═══ PAYROLL & WPS (ENHANCED) ═══ -->
+    <div class="view" id="view-payroll">
+      <div class="stat-grid">
+        <div class="stat-card blue"><div class="stat-icon si-blue">💰</div><div class="stat-n" id="pr-total">AED 0</div><div class="stat-l">Total Monthly Payroll</div></div>
+        <div class="stat-card green"><div class="stat-icon si-green">✅</div><div class="stat-n" id="pr-processed">0</div><div class="stat-l">Slips Processed</div></div>
+        <div class="stat-card amber"><div class="stat-icon si-amber">⏳</div><div class="stat-n" id="pr-pending">0</div><div class="stat-l">WPS Pending</div></div>
+        <div class="stat-card teal"><div class="stat-icon si-teal">📤</div><div class="stat-n" id="pr-submitted">0</div><div class="stat-l">WPS Submitted</div></div>
+      </div>
+      <div class="uae-law-box">
+        <div class="uae-law-title">🇦🇪 UAE WPS Compliance Requirements</div>
+        <div class="uae-law-items">
+          <div class="uae-law-item">Salaries must be paid by last day of the month</div>
+          <div class="uae-law-item">WPS submission required for all companies with 100+ staff</div>
+          <div class="uae-law-item">End of Service (EOS) gratuity calculated per Article 51</div>
+          <div class="uae-law-item">Overtime: 125% regular, 150% Friday/holiday</div>
+          <div class="uae-law-item">Notice period: 30 days minimum (Article 43)</div>
+          <div class="uae-law-item">Gratuity: 21 days × basic per year (first 5 yrs)</div>
+        </div>
+      </div>
+      <!-- Payroll Month Navigation -->
+      <div class="payroll-month-nav">
+        <button onclick="navigatePayrollMonth(-1)">◂ Previous</button>
+        <div class="payroll-month-label" id="payroll-month-label"></div>
+        <button onclick="navigatePayrollMonth(1)">Next ▸</button>
+      </div>
+      <!-- Action Bar -->
+      <div class="payroll-actions-bar">
+        <button class="tb-btn primary" onclick="processAllPayroll()">▶ Process All Payroll</button>
+        <button class="tb-btn" onclick="generateWPSSIF()">📤 Generate WPS SIF</button>
+        <button class="tb-btn" onclick="downloadSIF()">💾 Download SIF File</button>
+        <button class="tb-btn" onclick="exportPayrollCSV()">📥 Export CSV</button>
+      </div>
+      <!-- Payroll Table -->
+      <div class="table-card" style="margin-bottom:20px;">
+        <div class="tc-header">
+          <span class="tc-title">Payroll Summary — <span id="payroll-month"></span></span>
+          <div class="tc-actions">
+            <span class="wps-badge wps-draft" id="wps-status-badge">● Draft</span>
+          </div>
+        </div>
+        <table><thead><tr><th>Employee</th><th>Basic Salary</th><th>Housing</th><th>Transport</th><th>Overtime</th><th>Deductions</th><th>Net Salary</th><th>WPS Status</th><th>Actions</th></tr></thead>
+        <tbody id="payroll-tbody"></tbody></table>
+      </div>
+      <!-- WPS SIF Preview -->
+      <div id="wps-sif-area"></div>
+      <!-- Payslip Preview -->
+      <div id="payslip-area"></div>
+    </div>
+
+    <!-- ═══ UAE LABOUR LAW ═══ -->
+    <div class="view" id="view-uaelaw">
+      <div class="stat-grid">
+        <div class="stat-card blue"><div class="stat-icon si-blue">📜</div><div class="stat-n" style="font-size:1rem;line-height:1.3;">Federal Law</div><div class="stat-l">No. 33 of 2021</div></div>
+        <div class="stat-card green"><div class="stat-icon si-green">💰</div><div class="stat-n">AED 4,000</div><div class="stat-l">Min. Wage (Degree Holder)</div></div>
+        <div class="stat-card amber"><div class="stat-icon si-amber">⏰</div><div class="stat-n">48 hrs</div><div class="stat-l">Max Working Hours/Week</div></div>
+        <div class="stat-card teal"><div class="stat-icon si-teal">🔢</div><div class="stat-n">21 days</div><div class="stat-l">Gratuity Per Year (Yr 1–5)</div></div>
+      </div>
+      <!-- GRATUITY CALCULATOR -->
+      <div class="table-card" style="margin-bottom:16px;">
+        <div class="tc-header"><span class="tc-title">🧮 End of Service Gratuity Calculator</span></div>
+        <div style="padding:20px 24px;">
+          <div class="fg-row" style="margin-bottom:14px;">
+            <div class="fg"><label>Basic Monthly Salary (AED)</label><input type="number" id="gc-salary" placeholder="5000" oninput="calcGratuity()"/></div>
+            <div class="fg"><label>Years of Service</label><input type="number" id="gc-years" placeholder="3" oninput="calcGratuity()"/></div>
+          </div>
+          <div class="fg-row" style="margin-bottom:14px;">
+            <div class="fg"><label>Months (Remaining)</label><input type="number" id="gc-months" placeholder="6" oninput="calcGratuity()"/></div>
+            <div class="fg"><label>Resignation or Termination?</label>
+              <select id="gc-type" onchange="calcGratuity()">
+                <option value="termination">Termination (Full gratuity)</option>
+                <option value="resignation">Resignation (after 1 yr)</option>
+              </select>
+            </div>
+          </div>
+          <div id="gc-result" style="background:var(--bg);border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px;">
+            <div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--blue);" id="gc-daily">AED 0</div><div style="font-size:0.7rem;color:var(--muted);">Daily Basic</div></div>
+            <div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--green);" id="gc-total">AED 0</div><div style="font-size:0.7rem;color:var(--muted);">Total Gratuity</div></div>
+            <div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--amber);" id="gc-days">0 days</div><div style="font-size:0.7rem;color:var(--muted);">Entitled Days</div></div>
+          </div>
+          <div id="gc-note" style="font-size:0.76rem;color:var(--muted);margin-top:10px;"></div>
+        </div>
+      </div>
+      <!-- UAE LAW QUICK REFERENCE -->
+      <div class="table-card">
+        <div class="tc-header"><span class="tc-title">UAE Labour Law Quick Reference — Federal Law No. 33 of 2021</span></div>
+        <table><thead><tr><th>Topic</th><th>Provision</th><th>Article</th></tr></thead>
+        <tbody>
+          <tr><td><b>Working Hours</b></td><td>8 hrs/day, 48 hrs/week. Ramadan: 6 hrs/day for Muslims</td><td>Art. 17</td></tr>
+          <tr><td><b>Overtime Rate</b></td><td>125% of hourly rate. 150% for Fridays & public holidays</td><td>Art. 19</td></tr>
+          <tr><td><b>Probation Period</b></td><td>Maximum 6 months. Cannot be extended</td><td>Art. 9</td></tr>
+          <tr><td><b>Notice Period</b></td><td>Minimum 30 days, maximum 90 days</td><td>Art. 43</td></tr>
+          <tr><td><b>Annual Leave</b></td><td>30 calendar days after 1 year; 2 days/month in first year</td><td>Art. 29</td></tr>
+          <tr><td><b>Sick Leave</b></td><td>90 days/year: 15 full pay + 30 half pay + 45 unpaid</td><td>Art. 31</td></tr>
+          <tr><td><b>Maternity Leave</b></td><td>60 days: 45 full + 15 half pay. Additional 45 days unpaid</td><td>Art. 30</td></tr>
+          <tr><td><b>End of Service</b></td><td>21 days × basic salary per year (first 5 yrs). 30 days after</td><td>Art. 51</td></tr>
+          <tr><td><b>Non-Compete</b></td><td>Max 2 years, specific geography/field only</td><td>Art. 10</td></tr>
+          <tr><td><b>Salary Payment</b></td><td>Must be paid within 10 days of due date. WPS mandatory</td><td>Art. 54</td></tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ REPORTS ═══ -->
+    <div class="view" id="view-reports">
+      <!-- Report Type Tabs -->
+      <div class="report-tabs">
+        <button class="report-tab active" onclick="switchReport('attendance',this)">📅 Attendance Summary</button>
+        <button class="report-tab" onclick="switchReport('payrollRpt',this)">💰 Payroll Report</button>
+        <button class="report-tab" onclick="switchReport('empDirectory',this)">👥 Employee Directory</button>
+        <button class="report-tab" onclick="switchReport('leaveUtil',this)">🏖️ Leave Utilization</button>
+        <button class="report-tab" onclick="switchReport('deptAnalysis',this)">🏢 Department Analysis</button>
+        <button class="report-tab" onclick="switchReport('compliance',this)">🇦🇪 Compliance</button>
+      </div>
+      <!-- Report Content Area -->
+      <div id="report-render-area"></div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div class="view" id="view-settings">
+      <div class="settings-layout">
+        <!-- Settings Navigation -->
+        <div class="settings-nav">
+          <div class="settings-nav-item active" onclick="showSettingsTab('company',this)"><span class="settings-nav-icon">🏢</span>Company Profile</div>
+          <div class="settings-nav-item" onclick="showSettingsTab('hours',this)"><span class="settings-nav-icon">⏰</span>Working Hours</div>
+          <div class="settings-nav-item" onclick="showSettingsTab('salary',this)"><span class="settings-nav-icon">💰</span>Salary Structure</div>
+          <div class="settings-nav-item" onclick="showSettingsTab('departments',this)"><span class="settings-nav-icon">🏗️</span>Departments</div>
+          <div class="settings-nav-item" onclick="showSettingsTab('notifications',this)"><span class="settings-nav-icon">🔔</span>Notifications</div>
+          <div class="settings-nav-item" onclick="showSettingsTab('data',this)"><span class="settings-nav-icon">💾</span>Data Management</div>
+        </div>
+        <!-- Settings Panels -->
+        <div class="settings-panel active" id="settings-company">
+          <div class="settings-section-title">Company Profile</div>
+          <div class="settings-section-desc">Configure your company information displayed on payslips, reports, and official documents.</div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Company Name</label><input type="text" id="set-company-name" value="Al Noor Trading LLC"/></div>
+            <div class="settings-field"><label>Trade License</label><input type="text" id="set-trade-license" value="DED-XXXXXXX"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>TRN (Tax Registration)</label><input type="text" id="set-trn" value="100123456700003"/></div>
+            <div class="settings-field"><label>Location</label><input type="text" id="set-location" value="Dubai, UAE"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Email</label><input type="email" id="set-email" value="hr@alnoortrading.ae"/></div>
+            <div class="settings-field"><label>Phone</label><input type="tel" id="set-phone" value="+971 4 123 4567"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>MOL Establishment ID</label><input type="text" id="set-mol-id" value="1234567"/></div>
+            <div class="settings-field"><label>Bank Routing Code (WPS)</label><input type="text" id="set-bank-code" value="EABOROUT"/></div>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-cancel" onclick="loadSettings()">Reset</button>
+            <button class="btn-submit" onclick="saveSettings('company')">Save Changes</button>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settings-hours">
+          <div class="settings-section-title">Working Hours & Shifts</div>
+          <div class="settings-section-desc">Define standard working hours, grace periods, and special schedule rules per UAE Labour Law.</div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Working Hours Per Day</label><input type="number" id="set-hours-day" value="8"/></div>
+            <div class="settings-field"><label>Working Days Per Week</label><select id="set-days-week"><option value="5">5 Days (Mon–Fri)</option><option value="5.5">5.5 Days (Mon–Fri + Sat half)</option><option value="6" selected>6 Days (Mon–Sat)</option></select></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Standard Check-in Time</label><input type="time" id="set-checkin-time" value="08:00"/></div>
+            <div class="settings-field"><label>Grace Period (minutes)</label><input type="number" id="set-grace" value="15"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Ramadan Hours Per Day</label><input type="number" id="set-ramadan-hours" value="6"/></div>
+            <div class="settings-field"><label>Friday Half Day</label><select id="set-friday-half"><option value="yes">Yes</option><option value="no" selected>No</option></select></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Break Duration (minutes)</label><input type="number" id="set-break-mins" value="60"/></div>
+            <div class="settings-field"><label>Week Start Day</label><select id="set-week-start"><option value="sunday" selected>Sunday</option><option value="monday">Monday</option><option value="saturday">Saturday</option></select></div>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-cancel" onclick="loadSettings()">Reset</button>
+            <button class="btn-submit" onclick="saveSettings('hours')">Save Changes</button>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settings-salary">
+          <div class="settings-section-title">Salary Structure & Defaults</div>
+          <div class="settings-section-desc">Configure default allowance percentages, overtime multipliers, and WPS payment settings.</div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Default Housing Allowance %</label><input type="number" id="set-housing-pct" value="25"/></div>
+            <div class="settings-field"><label>Default Transport Allowance (AED)</label><input type="number" id="set-transport-default" value="500"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Overtime Multiplier (Weekday)</label><input type="number" id="set-ot-weekday" value="1.25" step="0.05"/></div>
+            <div class="settings-field"><label>Overtime Multiplier (Friday/Holiday)</label><input type="number" id="set-ot-holiday" value="1.50" step="0.05"/></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Payment Cycle</label><select id="set-pay-cycle"><option value="monthly" selected>Monthly (Last day)</option><option value="biweekly">Bi-Weekly</option></select></div>
+            <div class="settings-field"><label>Payment Method</label><select id="set-pay-method"><option value="wps" selected>WPS (Wage Protection System)</option><option value="bank">Direct Bank Transfer</option><option value="cash">Cash</option></select></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Company Bank Name</label><input type="text" id="set-bank-name" value="Emirates NBD"/></div>
+            <div class="settings-field"><label>Company Bank Account</label><input type="text" id="set-bank-account" value="1012345678901"/></div>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-cancel" onclick="loadSettings()">Reset</button>
+            <button class="btn-submit" onclick="saveSettings('salary')">Save Changes</button>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settings-departments">
+          <div class="settings-section-title">Departments & Designations</div>
+          <div class="settings-section-desc">Manage departments and their associated color coding used throughout the system.</div>
+          <div style="margin-bottom:20px;">
+            <div style="font-size:0.78rem;font-weight:600;margin-bottom:10px;color:var(--mid);">Active Departments</div>
+            <div id="dept-tags-area"></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>New Department Name</label><input type="text" id="set-new-dept" placeholder="e.g. Legal"/></div>
+            <div class="settings-field"><label>&nbsp;</label><button class="btn-submit" onclick="addDepartment()" style="width:auto;">+ Add Department</button></div>
+          </div>
+          <div style="margin-top:20px;">
+            <div style="font-size:0.78rem;font-weight:600;margin-bottom:10px;color:var(--mid);">Department Headcount</div>
+            <div id="dept-headcount-area"></div>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settings-notifications">
+          <div class="settings-section-title">Notification Preferences</div>
+          <div class="settings-section-desc">Configure how and when you receive system notifications and alerts.</div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Toast Notifications</div><div class="toggle-desc">Show in-app notification popups for actions and updates</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="set-notif-toast" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Visa Expiry Alerts</div><div class="toggle-desc">Alert when employee visas expire within 30/60/90 days</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="set-notif-visa" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Leave Request Notifications</div><div class="toggle-desc">Notify when new leave requests are submitted for approval</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="set-notif-leave" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">Payroll Reminders</div><div class="toggle-desc">Remind to process payroll 5 days before month end</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="set-notif-payroll" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info"><div class="toggle-title">WhatsApp Integration</div><div class="toggle-desc">Enable sending payslips and notifications via WhatsApp</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="set-notif-whatsapp"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-cancel" onclick="loadSettings()">Reset</button>
+            <button class="btn-submit" onclick="saveSettings('notifications')">Save Preferences</button>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settings-data">
+          <div class="settings-section-title">Data Management</div>
+          <div class="settings-section-desc">Export, import, or reset your HR system data. Data is stored locally in your browser.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div style="background:var(--bg);border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:8px;">📦</div>
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px;">Export All Data</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;">Download employees, attendance, payroll, and settings as JSON</div>
+              <button class="btn-submit" onclick="exportAllData()" style="width:100%;">📥 Export JSON</button>
+            </div>
+            <div style="background:var(--bg);border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:8px;">📤</div>
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px;">Import Data</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;">Restore from a previously exported JSON backup file</div>
+              <button class="btn-submit" onclick="document.getElementById('import-file').click()" style="width:100%;background:var(--green);">📤 Import JSON</button>
+              <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importData(event)"/>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:var(--bg);border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:8px;">🔄</div>
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px;">Auto-Save</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;">Automatically save data to browser localStorage</div>
+              <label class="toggle-switch" style="margin:0 auto;display:block;"><input type="checkbox" id="set-autosave" checked onchange="toggleAutosave()"/><span class="toggle-slider"></span></label>
+            </div>
+            <div style="background:var(--red-bg);border-radius:12px;padding:20px;text-align:center;">
+              <div style="font-size:1.5rem;margin-bottom:8px;">⚠️</div>
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px;color:var(--red);">Reset All Data</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;">Clear all data and restore factory defaults</div>
+              <button class="btn-submit red" onclick="resetAllData()" style="width:100%;">🗑 Reset to Defaults</button>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:14px 16px;background:var(--blue-light);border:1px solid #bcd2f7;border-radius:10px;">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--blue);margin-bottom:4px;">💡 Storage Info</div>
+            <div style="font-size:0.75rem;color:var(--mid);" id="storage-info">Calculating storage usage...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-add-employee" onclick="closeModalBg(event,'modal-add-employee')">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Add New Employee</span><button class="modal-close" onclick="closeModal('modal-add-employee')">✕</button></div>
+    <div class="modal-body">
+      <div class="fg-row"><div class="fg"><label>Full Name *</label><input type="text" id="ne-name" placeholder="Mohammed Al Rashid"/></div><div class="fg"><label>Employee ID</label><input type="text" id="ne-id" placeholder="Auto-generated" readonly style="color:var(--muted)"/></div></div>
+      <div class="fg-row"><div class="fg"><label>Designation *</label><input type="text" id="ne-role" placeholder="e.g. Senior Accountant"/></div><div class="fg"><label>Department *</label><select id="ne-dept"><option>Finance</option><option>Operations</option><option>HR</option><option>Sales</option><option>IT</option><option>Admin</option><option>Marketing</option></select></div></div>
+      <div class="fg-row"><div class="fg"><label>Nationality</label><select id="ne-nat"><option>Indian</option><option>Pakistani</option><option>Filipino</option><option>Egyptian</option><option>Emirati</option><option>British</option><option>Bangladeshi</option><option>Sri Lankan</option><option>Other</option></select></div><div class="fg"><label>Emirates ID</label><input type="text" id="ne-eid" placeholder="784-XXXX-XXXXXXX-X"/></div></div>
+      <div class="fg-row"><div class="fg"><label>Basic Salary (AED) *</label><input type="number" id="ne-salary" placeholder="5000"/></div><div class="fg"><label>Housing Allowance (AED)</label><input type="number" id="ne-housing" placeholder="1500"/></div></div>
+      <div class="fg-row"><div class="fg"><label>Transport Allowance (AED)</label><input type="number" id="ne-transport" placeholder="500"/></div><div class="fg"><label>Visa Expiry Date</label><input type="date" id="ne-visa"/></div></div>
+      <div class="fg-row"><div class="fg"><label>Join Date *</label><input type="date" id="ne-joindate"/></div><div class="fg"><label>Phone / WhatsApp</label><input type="tel" id="ne-phone" placeholder="+971 50 XXX XXXX"/></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-add-employee')">Cancel</button><button class="btn-submit" onclick="addEmployee()">Add Employee</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-apply-leave" onclick="closeModalBg(event,'modal-apply-leave')">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Apply for Leave</span><button class="modal-close" onclick="closeModal('modal-apply-leave')">✕</button></div>
+    <div class="modal-body">
+      <div class="fg"><label>Employee *</label><select id="lv-emp"><option value="">Select employee</option></select></div>
+      <div class="fg"><label>Leave Type *</label><select id="lv-type"><option>Annual Leave</option><option>Sick Leave</option><option>Emergency Leave</option><option>Maternity Leave</option><option>Paternity Leave</option><option>Study Leave</option><option>Hajj Leave</option><option>Unpaid Leave</option></select></div>
+      <div class="fg-row"><div class="fg"><label>From Date *</label><input type="date" id="lv-from"/></div><div class="fg"><label>To Date *</label><input type="date" id="lv-to"/></div></div>
+      <div class="fg"><label>Reason</label><textarea id="lv-reason" placeholder="Brief reason for leave request..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-apply-leave')">Cancel</button><button class="btn-submit" onclick="applyLeave()">Submit Request</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+// ── DATA ──
+// ══════════════════════════════════════════
+let employees = [
+  {id:'EMP001',name:'Khalid Al Shamsi',role:'Senior Accountant',dept:'Finance',nat:'Emirati',eid:'784-1985-1234567-1',basic:8000,housing:2000,transport:500,visa:'2025-09-15',join:'2021-03-01',phone:'+971 50 111 2222',status:'active'},
+  {id:'EMP002',name:'Deepa Thomas',role:'HR Executive',dept:'HR',nat:'Indian',eid:'784-1990-2345678-2',basic:6000,housing:1500,transport:500,visa:'2026-01-20',join:'2022-07-15',phone:'+971 55 333 4444',status:'active'},
+  {id:'EMP003',name:'Sana Mirza',role:'Marketing Manager',dept:'Marketing',nat:'Pakistani',eid:'784-1988-3456789-3',basic:9500,housing:2500,transport:500,visa:'2025-11-30',join:'2020-01-10',phone:'+971 52 555 6666',status:'active'},
+  {id:'EMP004',name:'Raj Kumar',role:'IT Developer',dept:'IT',nat:'Indian',eid:'784-1993-4567890-4',basic:7000,housing:1500,transport:500,visa:'2026-04-05',join:'2023-02-20',phone:'+971 50 777 8888',status:'active'},
+  {id:'EMP005',name:'Fatima Al Zaabi',role:'Sales Executive',dept:'Sales',nat:'Emirati',eid:'784-1995-5678901-5',basic:5500,housing:1000,transport:500,visa:'2027-03-10',join:'2022-11-01',phone:'+971 56 999 0000',status:'active'},
+  {id:'EMP006',name:'Ahmed Hassan',role:'Operations Supervisor',dept:'Operations',nat:'Egyptian',eid:'784-1987-6789012-6',basic:7500,housing:2000,transport:500,visa:'2025-08-22',join:'2019-06-15',phone:'+971 55 111 3333',status:'active'},
+];
+
+const attendanceLog = [
+  {empId:'EMP001',date:'2025-03-23',in:'08:02',out:'17:15',hours:9.2,status:'present',note:''},
+  {empId:'EMP002',date:'2025-03-23',in:'08:45',out:'17:30',hours:8.7,status:'late',note:'Traffic delay'},
+  {empId:'EMP003',date:'2025-03-23',in:'--',out:'--',hours:0,status:'leave',note:'Annual leave'},
+  {empId:'EMP004',date:'2025-03-23',in:'07:55',out:'17:00',hours:9.1,status:'present',note:''},
+  {empId:'EMP005',date:'2025-03-23',in:'--',out:'--',hours:0,status:'absent',note:''},
+  {empId:'EMP006',date:'2025-03-23',in:'08:10',out:'17:20',hours:9.2,status:'present',note:''},
+  {empId:'EMP001',date:'2025-03-22',in:'08:00',out:'17:00',hours:9.0,status:'present',note:''},
+  {empId:'EMP002',date:'2025-03-22',in:'08:30',out:'17:30',hours:9.0,status:'present',note:''},
+  {empId:'EMP003',date:'2025-03-22',in:'08:05',out:'17:10',hours:9.1,status:'present',note:''},
+  {empId:'EMP004',date:'2025-03-22',in:'09:15',out:'17:00',hours:7.8,status:'late',note:'Doctor appointment'},
+  {empId:'EMP005',date:'2025-03-22',in:'08:00',out:'17:00',hours:9.0,status:'present',note:''},
+  {empId:'EMP006',date:'2025-03-22',in:'07:50',out:'17:20',hours:9.5,status:'present',note:''},
+];
+
+let leaveRequests = [
+  {id:'LV001',empId:'EMP003',type:'Annual Leave',from:'2025-03-20',to:'2025-03-26',days:5,reason:'Family vacation',status:'approved'},
+  {id:'LV002',empId:'EMP005',type:'Sick Leave',from:'2025-03-24',to:'2025-03-25',days:2,reason:'Medical consultation',status:'pending'},
+  {id:'LV003',empId:'EMP002',type:'Emergency Leave',from:'2025-03-25',to:'2025-03-25',days:1,reason:'Family emergency',status:'pending'},
+  {id:'LV004',empId:'EMP001',type:'Annual Leave',from:'2025-04-01',to:'2025-04-07',days:7,reason:'Annual vacation',status:'pending'},
+];
+
+let clockedIn = false;
+let clockInTime = null;
+let onBreak = false;
+let breakStart = null;
+let totalBreak = 0;
+
+// Payroll state
+let payrollMonth = new Date().getMonth();
+let payrollYear = new Date().getFullYear();
+let payrollData = {}; // keyed by 'YYYY-MM'
+let wpsStatus = {}; // keyed by 'YYYY-MM'
+
+// Settings
+let settings = {
+  company: {name:'Al Noor Trading LLC',license:'DED-XXXXXXX',trn:'100123456700003',location:'Dubai, UAE',email:'hr@alnoortrading.ae',phone:'+971 4 123 4567',molId:'1234567',bankCode:'EABOROUT'},
+  hours: {perDay:8,daysPerWeek:'6',checkinTime:'08:00',grace:15,ramadanHours:6,fridayHalf:'no',breakMins:60,weekStart:'sunday'},
+  salary: {housingPct:25,transportDefault:500,otWeekday:1.25,otHoliday:1.50,payCycle:'monthly',payMethod:'wps',bankName:'Emirates NBD',bankAccount:'1012345678901'},
+  departments: ['Finance','Operations','HR','Sales','IT','Admin','Marketing'],
+  notifications: {toast:true,visa:true,leave:true,payroll:true,whatsapp:false},
+  autosave: true
+};
+
+const DEPT_COLORS = {Finance:'#dbeafe',HR:'#fce7f3',IT:'#d1fae5',Sales:'#fff3e0',Marketing:'#f3e8ff',Operations:'#e0f2fe',Admin:'#f0fdf4',Legal:'#fef3c7',Logistics:'#e0e7ff'};
+const DEPT_TEXT = {Finance:'#1e40af',HR:'#9d174d',IT:'#065f46',Sales:'#7c2d12',Marketing:'#5b21b6',Operations:'#0c4a6e',Admin:'#14532d',Legal:'#92400e',Logistics:'#3730a3'};
+
+// ══════════════════════════════════════════
+// ── RENDER EMPLOYEES ──
+// ══════════════════════════════════════════
+function renderEmployees(list){
+  const tbody = document.getElementById('emp-tbody');
+  tbody.innerHTML = (list||employees).map(e=>`
+    <tr>
+      <td><div class="emp-cell"><div class="emp-av" style="background:${DEPT_COLORS[e.dept]||'#e5e7eb'};color:${DEPT_TEXT[e.dept]||'#374151'}">${e.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div><div><div class="emp-name">${e.name}</div><div class="emp-id">${e.id}</div></div></div></td>
+      <td style="font-size:0.8rem;">${e.role}</td>
+      <td><span style="background:${DEPT_COLORS[e.dept]||'#e5e7eb'};color:${DEPT_TEXT[e.dept]||'#374151'};padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;">${e.dept}</span></td>
+      <td style="font-size:0.8rem;">${e.nat}</td>
+      <td style="font-size:0.8rem;">${visaStatus(e.visa)}</td>
+      <td style="font-weight:600;">AED ${e.basic.toLocaleString()}</td>
+      <td><span class="pill pill-active">● Active</span></td>
+      <td style="display:flex;gap:5px;"><button class="act-btn blue" onclick="viewPayslip('${e.id}')">Payslip</button><button class="act-btn" onclick="showToast('Edit ${e.name}')">Edit</button></td>
+    </tr>`).join('');
+}
+
+function visaStatus(date){
+  if(!date) return '<span style="color:var(--muted)">—</span>';
+  const diff = Math.floor((new Date(date)-new Date())/(1000*60*60*24));
+  const color = diff<30?'var(--red)':diff<90?'var(--amber)':'var(--green)';
+  const icon = diff<30?'⚠️':diff<90?'⏳':'✓';
+  return `<span style="color:${color};font-size:0.8rem;">${icon} ${date}</span>`;
+}
+
+function searchEmployees(q){
+  if(!q){renderEmployees();return;}
+  renderEmployees(employees.filter(e=>e.name.toLowerCase().includes(q.toLowerCase())||e.dept.toLowerCase().includes(q.toLowerCase())||e.id.toLowerCase().includes(q.toLowerCase())));
+}
+
+// ══════════════════════════════════════════
+// ── RENDER ATTENDANCE ──
+// ══════════════════════════════════════════
+function renderAttendance(list){
+  const tbody = document.getElementById('att-tbody');
+  const log = list||attendanceLog;
+  tbody.innerHTML = log.map(a=>{
+    const emp = employees.find(e=>e.id===a.empId);
+    const pillClass = {present:'pill-present',absent:'pill-absent',late:'pill-late',leave:'pill-leave'}[a.status]||'pill-present';
+    return `<tr>
+      <td><div class="emp-cell"><div class="emp-av" style="background:${DEPT_COLORS[emp?.dept]||'#e5e7eb'};color:${DEPT_TEXT[emp?.dept]||'#374151'}">${(emp?.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2)}</div><div class="emp-name">${emp?.name||'—'}</div></div></td>
+      <td style="font-size:0.8rem;">${a.date}</td>
+      <td style="font-weight:500;">${a.in}</td>
+      <td style="font-weight:500;">${a.out}</td>
+      <td style="font-size:0.8rem;">${a.hours>0?a.hours.toFixed(1)+' hrs':'—'}</td>
+      <td><span class="pill ${pillClass}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span></td>
+      <td style="font-size:0.78rem;color:var(--muted);">${a.note||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterAttendance(val){
+  if(!val){renderAttendance();return;}
+  renderAttendance(attendanceLog.filter(a=>a.status===val));
+}
+
+function exportAttendanceCSV(){
+  let csv = 'Employee,Date,Check In,Check Out,Hours,Status,Notes\n';
+  attendanceLog.forEach(a=>{
+    const emp = employees.find(e=>e.id===a.empId);
+    csv += `"${emp?.name||''}","${a.date}","${a.in}","${a.out}","${a.hours}","${a.status}","${a.note}"\n`;
+  });
+  downloadFile(csv, 'attendance_report.csv', 'text/csv');
+  showToast('✓ Attendance exported to CSV');
+}
+
+// ══════════════════════════════════════════
+// ── RENDER LEAVE ──
+// ══════════════════════════════════════════
+function renderLeave(){
+  const tbody = document.getElementById('leave-tbody');
+  tbody.innerHTML = leaveRequests.map((l,i)=>{
+    const emp = employees.find(e=>e.id===l.empId);
+    const pillClass = {approved:'pill-approved',pending:'pill-pending',rejected:'pill-rejected'}[l.status];
+    return `<tr>
+      <td><div class="emp-cell"><div class="emp-av" style="background:${DEPT_COLORS[emp?.dept]||'#e5e7eb'};color:${DEPT_TEXT[emp?.dept]||'#374151'}">${(emp?.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2)}</div><div class="emp-name">${emp?.name||'—'}</div></div></td>
+      <td style="font-size:0.8rem;font-weight:500;">${l.type}</td>
+      <td style="font-size:0.8rem;">${l.from}</td>
+      <td style="font-size:0.8rem;">${l.to}</td>
+      <td style="font-weight:600;text-align:center;">${l.days}</td>
+      <td style="font-size:0.78rem;color:var(--muted);max-width:140px;">${l.reason}</td>
+      <td><span class="pill ${pillClass}">${l.status.charAt(0).toUpperCase()+l.status.slice(1)}</span></td>
+      <td style="display:flex;gap:5px;">
+        ${l.status==='pending'?`<button class="act-btn green" onclick="approveLeave(${i})">✓ Approve</button><button class="act-btn red" onclick="rejectLeave(${i})">✗ Reject</button>`:'<span style="font-size:0.75rem;color:var(--muted);">—</span>'}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function approveLeave(i){leaveRequests[i].status='approved';renderLeave();updateDashboard();showToast('✓ Leave approved');autoSave();}
+function rejectLeave(i){leaveRequests[i].status='rejected';renderLeave();updateDashboard();showToast('Leave rejected');autoSave();}
+
+// ══════════════════════════════════════════
+// ── RENDER PAYROLL (ENHANCED) ──
+// ══════════════════════════════════════════
+function getPayrollKey(){ return `${payrollYear}-${String(payrollMonth+1).padStart(2,'0')}`; }
+
+function getPayrollMonthLabel(){
+  return new Date(payrollYear, payrollMonth).toLocaleDateString('en-AE',{month:'long',year:'numeric'});
+}
+
+function navigatePayrollMonth(dir){
+  payrollMonth += dir;
+  if(payrollMonth > 11){ payrollMonth = 0; payrollYear++; }
+  if(payrollMonth < 0){ payrollMonth = 11; payrollYear--; }
+  renderPayroll();
+}
+
+function generatePayrollDataForMonth(){
+  const key = getPayrollKey();
+  if(!payrollData[key]){
+    payrollData[key] = employees.map(e => {
+      const otHours = Math.floor(Math.random()*20);
+      const hourlyRate = e.basic / (30 * 8);
+      const otAmount = Math.round(otHours * hourlyRate * settings.salary.otWeekday);
+      const absences = 0;
+      const deductions = absences * (e.basic/30);
+      const gross = e.basic + e.housing + e.transport + otAmount;
+      const net = gross - deductions;
+      return {
+        empId: e.id, basic: e.basic, housing: e.housing, transport: e.transport,
+        otHours, otAmount, absences, deductions: Math.round(deductions),
+        gross, net: Math.round(net), processed: false, wpsStatus: 'draft'
+      };
+    });
+  }
+  return payrollData[key];
+}
+
+function renderPayroll(){
+  const month = getPayrollMonthLabel();
+  document.getElementById('payroll-month').textContent = month;
+  document.getElementById('payroll-month-label').textContent = month;
+  const data = generatePayrollDataForMonth();
+  const key = getPayrollKey();
+  const currentWpsStatus = wpsStatus[key] || 'draft';
+
+  // Stats
+  const totalPayroll = data.reduce((s,d) => s + d.net, 0);
+  const processed = data.filter(d => d.processed).length;
+  const wpsPending = data.filter(d => d.wpsStatus === 'draft').length;
+  const wpsSubmitted = data.filter(d => d.wpsStatus === 'submitted' || d.wpsStatus === 'processed').length;
+
+  document.getElementById('pr-total').textContent = 'AED ' + totalPayroll.toLocaleString();
+  document.getElementById('pr-processed').textContent = processed;
+  document.getElementById('pr-pending').textContent = wpsPending;
+  document.getElementById('pr-submitted').textContent = wpsSubmitted;
+
+  // WPS badge
+  const badge = document.getElementById('wps-status-badge');
+  const badgeMap = {draft:['● Draft','wps-draft'],submitted:['● Submitted','wps-submitted'],processed:['✓ Processed','wps-processed']};
+  const [badgeText, badgeClass] = badgeMap[currentWpsStatus] || badgeMap.draft;
+  badge.textContent = badgeText;
+  badge.className = 'wps-badge ' + badgeClass;
+
+  // Table
+  const tbody = document.getElementById('payroll-tbody');
+  tbody.innerHTML = data.map((d,i) => {
+    const e = employees.find(x => x.id === d.empId);
+    if(!e) return '';
+    const wpsBadge = {draft:'wps-draft',submitted:'wps-submitted',processed:'wps-processed'}[d.wpsStatus] || 'wps-draft';
+    const wpsLabel = d.wpsStatus.charAt(0).toUpperCase() + d.wpsStatus.slice(1);
+    return `<tr>
+      <td><div class="emp-cell"><div class="emp-av" style="background:${DEPT_COLORS[e.dept]||'#e5e7eb'};color:${DEPT_TEXT[e.dept]||'#374151'}">${e.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div><div class="emp-name">${e.name}</div></div></td>
+      <td style="font-weight:500;">AED ${d.basic.toLocaleString()}</td>
+      <td style="color:var(--muted);">AED ${d.housing.toLocaleString()}</td>
+      <td style="color:var(--muted);">AED ${d.transport.toLocaleString()}</td>
+      <td style="color:var(--green);">AED ${d.otAmount.toLocaleString()}</td>
+      <td style="color:var(--red);">AED ${d.deductions.toLocaleString()}</td>
+      <td style="font-weight:700;color:var(--blue);">AED ${d.net.toLocaleString()}</td>
+      <td><span class="wps-badge ${wpsBadge}">${wpsLabel}</span></td>
+      <td style="display:flex;gap:5px;">
+        <button class="act-btn blue" onclick="viewPayslip('${e.id}')">📄 Slip</button>
+        ${!d.processed?`<button class="act-btn green" onclick="processPayrollItem(${i})">▶</button>`:'<span style="color:var(--green);font-size:0.7rem;">✓</span>'}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function processPayrollItem(idx){
+  const key = getPayrollKey();
+  const data = payrollData[key];
+  if(data && data[idx]){
+    data[idx].processed = true;
+    data[idx].wpsStatus = 'submitted';
+    renderPayroll();
+    const emp = employees.find(e => e.id === data[idx].empId);
+    showToast(`✓ Payroll processed for ${emp?.name||'employee'}`);
+    autoSave();
+  }
+}
+
+function processAllPayroll(){
+  const key = getPayrollKey();
+  const data = payrollData[key];
+  if(data){
+    data.forEach(d => { d.processed = true; d.wpsStatus = 'submitted'; });
+    wpsStatus[key] = 'submitted';
+    renderPayroll();
+    showToast(`✓ All ${data.length} payslips processed for ${getPayrollMonthLabel()}`);
+    autoSave();
+  }
+}
+
+function generateWPSSIF(){
+  const key = getPayrollKey();
+  const data = payrollData[key];
+  if(!data){ showToast('Please process payroll first'); return; }
+
+  const totalSalary = data.reduce((s,d) => s + d.net, 0);
+  const now = new Date();
+  const fileDate = now.toISOString().slice(0,10).replace(/-/g,'');
+
+  // EDR - Employer Details Record
+  let sif = `EDR,${settings.company.bankCode},${settings.company.molId},${fileDate},${getPayrollKey().replace('-','')},${data.length},${totalSalary.toFixed(2)},AED,${settings.company.name.toUpperCase()}\n`;
+
+  // SDR - Salary Detail Records
+  data.forEach(d => {
+    const emp = employees.find(e => e.id === d.empId);
+    if(!emp) return;
+    const bankCode = 'ENBD'; // placeholder bank code
+    const accNo = '10' + emp.id.replace('EMP','') + '00000000';
+    sif += `SDR,${emp.eid.replace(/-/g,'')},${bankCode},${accNo},${emp.join.replace(/-/g,'')},${d.net.toFixed(2)},${d.basic.toFixed(2)},${d.housing.toFixed(2)},${d.transport.toFixed(2)},${d.otAmount.toFixed(2)},${d.deductions.toFixed(2)},0.00,${emp.id}\n`;
+  });
+
+  const area = document.getElementById('wps-sif-area');
+  area.innerHTML = `
+    <div class="chart-container">
+      <div class="sif-preview-header">
+        <div class="sif-preview-title">📄 WPS Salary Information File (SIF) — ${getPayrollMonthLabel()}</div>
+        <div style="display:flex;gap:8px;">
+          <button class="tb-btn" onclick="copySIF()">📋 Copy</button>
+          <button class="tb-btn primary" onclick="downloadSIF()">💾 Download .SIF</button>
+        </div>
+      </div>
+      <div class="sif-preview" id="sif-content">${sif}</div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div style="text-align:center;background:var(--bg);padding:10px;border-radius:8px;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--blue);">${data.length}</div>
+          <div style="font-size:0.68rem;color:var(--muted);">Total Records</div>
+        </div>
+        <div style="text-align:center;background:var(--bg);padding:10px;border-radius:8px;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--green);">AED ${totalSalary.toLocaleString()}</div>
+          <div style="font-size:0.68rem;color:var(--muted);">Total Amount</div>
+        </div>
+        <div style="text-align:center;background:var(--bg);padding:10px;border-radius:8px;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--amber);">${getPayrollKey()}</div>
+          <div style="font-size:0.68rem;color:var(--muted);">Pay Period</div>
+        </div>
+        <div style="text-align:center;background:var(--bg);padding:10px;border-radius:8px;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--teal);">${settings.company.bankCode}</div>
+          <div style="font-size:0.68rem;color:var(--muted);">Routing Code</div>
+        </div>
+      </div>
+    </div>`;
+  area.scrollIntoView({behavior:'smooth'});
+  showToast('✓ WPS SIF file generated successfully');
+}
+
+function copySIF(){
+  const content = document.getElementById('sif-content')?.textContent;
+  if(content){ navigator.clipboard.writeText(content).then(()=>showToast('✓ SIF content copied to clipboard')); }
+}
+
+function downloadSIF(){
+  const content = document.getElementById('sif-content')?.textContent;
+  if(!content){ generateWPSSIF(); return; }
+  downloadFile(content, `WPS_SIF_${getPayrollKey()}.SIF`, 'text/plain');
+  showToast('✓ SIF file downloaded');
+}
+
+function exportPayrollCSV(){
+  const data = generatePayrollDataForMonth();
+  let csv = 'Employee,ID,Basic,Housing,Transport,Overtime,Deductions,Net Salary,WPS Status\n';
+  data.forEach(d => {
+    const emp = employees.find(e => e.id === d.empId);
+    csv += `"${emp?.name||''}","${d.empId}",${d.basic},${d.housing},${d.transport},${d.otAmount},${d.deductions},${d.net},"${d.wpsStatus}"\n`;
+  });
+  downloadFile(csv, `payroll_${getPayrollKey()}.csv`, 'text/csv');
+  showToast('✓ Payroll exported to CSV');
+}
+
+function viewPayslip(empId){
+  const e = employees.find(x=>x.id===empId);
+  if(!e) return;
+  const key = getPayrollKey();
+  const data = payrollData[key];
+  let pData = data?.find(d => d.empId === empId);
+  if(!pData){
+    const otHours = Math.floor(Math.random()*20);
+    const hourlyRate = e.basic / (30*8);
+    const otAmount = Math.round(otHours * hourlyRate * settings.salary.otWeekday);
+    pData = {otHours, otAmount, deductions:0, gross:e.basic+e.housing+e.transport+otAmount, net:e.basic+e.housing+e.transport+otAmount};
+  }
+  const gross = pData.gross || (e.basic+e.housing+e.transport+pData.otAmount);
+  const net = pData.net || gross;
+  const month = getPayrollMonthLabel();
+  const area = document.getElementById('payslip-area');
+  area.innerHTML = `
+    <div class="payslip" style="margin-top:20px;">
+      <div class="ps-header">
+        <div class="ps-company">${settings.company.name}</div>
+        <div class="ps-sub">${settings.company.location} · TRN: ${settings.company.trn} · Trade License: ${settings.company.license}</div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;">
+          <div><div class="ps-title">Pay Period</div><div class="ps-period">${month}</div></div>
+          <div style="text-align:right;"><div class="ps-title">Payment Method</div><div class="ps-period">${settings.salary.payMethod.toUpperCase()}</div></div>
+        </div>
+      </div>
+      <div class="ps-body">
+        <div class="ps-emp-row">
+          <div class="ps-field"><div class="ps-field-label">Employee Name</div><div class="ps-field-val">${e.name}</div></div>
+          <div class="ps-field"><div class="ps-field-label">Employee ID</div><div class="ps-field-val">${e.id}</div></div>
+          <div class="ps-field"><div class="ps-field-label">Designation</div><div class="ps-field-val">${e.role}</div></div>
+          <div class="ps-field"><div class="ps-field-label">Department</div><div class="ps-field-val">${e.dept}</div></div>
+          <div class="ps-field"><div class="ps-field-label">Join Date</div><div class="ps-field-val">${e.join}</div></div>
+          <div class="ps-field"><div class="ps-field-label">Emirates ID</div><div class="ps-field-val">${e.eid}</div></div>
+        </div>
+        <div class="ps-earnings-grid">
+          <div>
+            <div class="ps-section-title">Earnings</div>
+            <div class="ps-line"><span class="ps-line-label">Basic Salary</span><span class="ps-line-val">AED ${e.basic.toLocaleString()}</span></div>
+            <div class="ps-line"><span class="ps-line-label">Housing Allowance</span><span class="ps-line-val">AED ${e.housing.toLocaleString()}</span></div>
+            <div class="ps-line"><span class="ps-line-label">Transport Allowance</span><span class="ps-line-val">AED ${e.transport.toLocaleString()}</span></div>
+            <div class="ps-line"><span class="ps-line-label">Overtime (${pData.otHours||0} hrs × ${settings.salary.otWeekday}x)</span><span class="ps-line-val" style="color:var(--green)">AED ${(pData.otAmount||0).toLocaleString()}</span></div>
+            <div class="ps-line" style="border-top:1px solid var(--border);margin-top:6px;padding-top:6px;font-weight:600;"><span class="ps-line-label">Gross Salary</span><span class="ps-line-val">AED ${gross.toLocaleString()}</span></div>
+          </div>
+          <div>
+            <div class="ps-section-title">Deductions</div>
+            <div class="ps-line"><span class="ps-line-label">Income Tax</span><span class="ps-line-val">AED 0 <span style="font-size:0.7rem;color:var(--green)">(UAE: Tax Free)</span></span></div>
+            <div class="ps-line"><span class="ps-line-label">Absences / Deductions</span><span class="ps-line-val">AED ${(pData.deductions||0).toLocaleString()}</span></div>
+            <div class="ps-line"><span class="ps-line-label">Advance Recovery</span><span class="ps-line-val">AED 0</span></div>
+            <div class="ps-line" style="border-top:1px solid var(--border);margin-top:6px;padding-top:6px;font-weight:600;"><span class="ps-line-label">Total Deductions</span><span class="ps-line-val" style="color:var(--red)">AED ${(pData.deductions||0).toLocaleString()}</span></div>
+          </div>
+        </div>
+        <div class="ps-total-row">
+          <span class="ps-total-label">Net Salary (Take Home)</span>
+          <span class="ps-total-val">AED ${net.toLocaleString()}</span>
+        </div>
+      </div>
+      <div class="ps-footer">
+        <div class="ps-note">This is a computer-generated payslip. UAE Labour Law No. 33 of 2021 compliant.</div>
+        <div style="display:flex;gap:8px;">
+          <button class="tb-btn" onclick="window.print()">🖨️ Print</button>
+          <button class="tb-btn primary" onclick="showToast('Payslip sent to ${e.name} via WhatsApp')">📱 Send WhatsApp</button>
+        </div>
+      </div>
+    </div>`;
+  area.scrollIntoView({behavior:'smooth'});
+  showToast('Payslip generated for '+e.name);
+}
+
+// ══════════════════════════════════════════
+// ── DASHBOARD ──
+// ══════════════════════════════════════════
+function updateDashboard(){
+  const today = attendanceLog.filter(a=>a.date==='2025-03-23');
+  const present = today.filter(a=>a.status==='present'||a.status==='late').length;
+  const absent = today.filter(a=>a.status==='absent').length;
+  const leave = today.filter(a=>a.status==='leave').length;
+  const late = today.filter(a=>a.status==='late').length;
+  const totalPayroll = employees.reduce((s,e)=>s+e.basic+e.housing+e.transport,0);
+  document.getElementById('ds-total').textContent = employees.length;
+  document.getElementById('ds-present').textContent = present;
+  document.getElementById('ds-absent').textContent = absent;
+  document.getElementById('ds-leave').textContent = leave;
+  document.getElementById('ds-late').textContent = late;
+  document.getElementById('ds-payroll').textContent = 'AED '+totalPayroll.toLocaleString();
+  document.getElementById('ds-present-pct').textContent = employees.length ? Math.round(present/employees.length*100)+'% attendance rate' : '';
+  // today table
+  const tbody = document.getElementById('today-attendance-tbody');
+  tbody.innerHTML = today.map(a=>{
+    const emp = employees.find(e=>e.id===a.empId);
+    const pillClass = {present:'pill-present',absent:'pill-absent',late:'pill-late',leave:'pill-leave'}[a.status];
+    return `<tr><td><div class="emp-cell"><div class="emp-av" style="background:${DEPT_COLORS[emp?.dept]};color:${DEPT_TEXT[emp?.dept]}">${(emp?.name||'').split(' ').map(n=>n[0]).join('').slice(0,2)}</div><div class="emp-name">${emp?.name}</div></div></td><td style="font-size:0.8rem;">${emp?.dept}</td><td style="font-weight:500;">${a.in}</td><td style="font-weight:500;">${a.out}</td><td style="font-size:0.8rem;">${a.hours>0?a.hours.toFixed(1)+' hrs':'—'}</td><td><span class="pill ${pillClass}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span></td></tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// ── CLOCK ──
+// ══════════════════════════════════════════
+function updateClock(){
+  const now = new Date();
+  document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-AE');
+  document.getElementById('live-date').textContent = now.toLocaleDateString('en-AE',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  if(clockedIn && clockInTime){
+    const diff = now - clockInTime;
+    const hrs = Math.floor(diff/3600000);
+    const mins = Math.floor((diff%3600000)/60000);
+    document.getElementById('ta-hours').textContent = hrs+'h '+mins+'m';
+    document.getElementById('ta-break').textContent = Math.floor(totalBreak/60000)+'m';
+  }
+}
+
+function clockIn(){
+  clockedIn=true; clockInTime=new Date();
+  const t=clockInTime.toLocaleTimeString('en-AE',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('ta-checkin').textContent=t;
+  document.getElementById('btn-checkin').disabled=true;
+  document.getElementById('btn-checkin').style.opacity='0.5';
+  document.getElementById('btn-break').disabled=false;
+  document.getElementById('btn-checkout').disabled=false;
+  showToast('✓ Clocked in at '+t);
+}
+function clockBreak(){
+  if(!onBreak){onBreak=true;breakStart=new Date();document.getElementById('btn-break').textContent='▶ Resume';showToast('Break started');}
+  else{onBreak=false;totalBreak+=new Date()-breakStart;document.getElementById('btn-break').textContent='☕ Break';showToast('Break ended — back to work!');}
+}
+function clockOut(){
+  if(!clockedIn) return;
+  clockedIn=false;
+  const t=new Date().toLocaleTimeString('en-AE',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('ta-checkout').textContent=t;
+  document.getElementById('btn-checkout').disabled=true;
+  document.getElementById('btn-checkout').style.opacity='0.5';
+  document.getElementById('btn-break').disabled=true;
+  showToast('✓ Clocked out at '+t+'. Have a great evening!');
+}
+
+// ══════════════════════════════════════════
+// ── GRATUITY CALC ──
+// ══════════════════════════════════════════
+function calcGratuity(){
+  const salary=parseFloat(document.getElementById('gc-salary').value)||0;
+  const years=parseFloat(document.getElementById('gc-years').value)||0;
+  const months=parseFloat(document.getElementById('gc-months').value)||0;
+  const type=document.getElementById('gc-type').value;
+  if(!salary||(!years&&!months)){document.getElementById('gc-total').textContent='AED 0';document.getElementById('gc-days').textContent='0 days';return;}
+  const dailyBasic=salary/30;
+  let days=0;
+  const totalYears=years+(months/12);
+  if(type==='termination'){
+    if(totalYears<=5) days=21*totalYears;
+    else days=21*5+30*(totalYears-5);
+  } else {
+    if(totalYears<1){days=0;}
+    else if(totalYears<3){days=21*totalYears*(1/3);}
+    else if(totalYears<5){days=21*totalYears*(2/3);}
+    else if(totalYears<=5){days=21*totalYears;}
+    else days=21*5+30*(totalYears-5);
+  }
+  const total=dailyBasic*days;
+  document.getElementById('gc-daily').textContent='AED '+dailyBasic.toFixed(2);
+  document.getElementById('gc-total').textContent='AED '+Math.round(total).toLocaleString();
+  document.getElementById('gc-days').textContent=Math.round(days)+' days';
+  document.getElementById('gc-note').textContent=type==='resignation'&&totalYears<1?'Note: No gratuity payable for resignation before 1 year of service.':type==='resignation'&&totalYears<5?'Note: Reduced gratuity applies for resignation before 5 years.':'Note: Based on UAE Federal Law No. 33 of 2021, Article 51.';
+}
+
+// ══════════════════════════════════════════
+// ── ADD EMPLOYEE ──
+// ══════════════════════════════════════════
+function addEmployee(){
+  const name=document.getElementById('ne-name').value;
+  const role=document.getElementById('ne-role').value;
+  const basic=parseFloat(document.getElementById('ne-salary').value)||0;
+  if(!name||!role||!basic){showToast('Please fill required fields');return;}
+  const id='EMP'+String(employees.length+1).padStart(3,'0');
+  employees.push({
+    id,name,role,
+    dept:document.getElementById('ne-dept').value,
+    nat:document.getElementById('ne-nat').value,
+    eid:document.getElementById('ne-eid').value,
+    basic,housing:parseFloat(document.getElementById('ne-housing').value)||0,
+    transport:parseFloat(document.getElementById('ne-transport').value)||0,
+    visa:document.getElementById('ne-visa').value,
+    join:document.getElementById('ne-joindate').value,
+    phone:document.getElementById('ne-phone').value,
+    status:'active'
+  });
+  closeModal('modal-add-employee');
+  renderEmployees();updateDashboard();renderPayroll();
+  showToast('✓ Employee '+name+' added successfully ('+id+')');
+  autoSave();
+}
+
+// ══════════════════════════════════════════
+// ── APPLY LEAVE ──
+// ══════════════════════════════════════════
+function populateLeaveEmpSelect(){
+  const sel=document.getElementById('lv-emp');
+  sel.innerHTML='<option value="">Select employee</option>'+employees.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+}
+function applyLeave(){
+  const empId=document.getElementById('lv-emp').value;
+  const from=document.getElementById('lv-from').value;
+  const to=document.getElementById('lv-to').value;
+  if(!empId||!from||!to){showToast('Please fill required fields');return;}
+  const days=Math.ceil((new Date(to)-new Date(from))/(1000*60*60*24))+1;
+  leaveRequests.unshift({id:'LV'+String(leaveRequests.length+1).padStart(3,'0'),empId,type:document.getElementById('lv-type').value,from,to,days,reason:document.getElementById('lv-reason').value||'—',status:'pending'});
+  closeModal('modal-apply-leave');
+  renderLeave();
+  showToast('✓ Leave request submitted successfully');
+  autoSave();
+}
+
+// ══════════════════════════════════════════
+// ── REPORTS MODULE ──
+// ══════════════════════════════════════════
+let currentReport = 'attendance';
+
+function switchReport(type, el){
+  currentReport = type;
+  document.querySelectorAll('.report-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderCurrentReport();
+}
+
+function renderCurrentReport(){
+  const area = document.getElementById('report-render-area');
+  switch(currentReport){
+    case 'attendance': area.innerHTML = renderAttendanceReport(); break;
+    case 'payrollRpt': area.innerHTML = renderPayrollReport(); break;
+    case 'empDirectory': area.innerHTML = renderEmployeeReport(); break;
+    case 'leaveUtil': area.innerHTML = renderLeaveReport(); break;
+    case 'deptAnalysis': area.innerHTML = renderDeptReport(); break;
+    case 'compliance': area.innerHTML = renderComplianceReport(); break;
+  }
+  // Animate bars after render
+  setTimeout(()=>{
+    document.querySelectorAll('.chart-bar-fill').forEach(bar=>{
+      const w = bar.dataset.width;
+      if(w) bar.style.width = w;
+    });
+  }, 50);
+}
+
+function renderAttendanceReport(){
+  const today = attendanceLog.filter(a=>a.date==='2025-03-23');
+  const present = today.filter(a=>a.status==='present'||a.status==='late').length;
+  const absent = today.filter(a=>a.status==='absent').length;
+  const late = today.filter(a=>a.status==='late').length;
+  const onLeave = today.filter(a=>a.status==='leave').length;
+  const total = employees.length;
+  const rate = total ? Math.round(present/total*100) : 0;
+
+  // Per-employee attendance stats
+  const empStats = employees.map(e => {
+    const records = attendanceLog.filter(a=>a.empId===e.id);
+    const pres = records.filter(a=>a.status==='present'||a.status==='late').length;
+    const total = records.length || 1;
+    return {name:e.name, dept:e.dept, rate: Math.round(pres/total*100), present:pres, total:records.length, lateCount:records.filter(a=>a.status==='late').length};
+  });
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card green"><div class="stat-icon si-green">✅</div><div class="stat-n">${rate}%</div><div class="stat-l">Attendance Rate</div></div>
+      <div class="stat-card blue"><div class="stat-icon si-blue">👥</div><div class="stat-n">${present}/${total}</div><div class="stat-l">Present Today</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">⏰</div><div class="stat-n">${late}</div><div class="stat-l">Late Arrivals</div></div>
+      <div class="stat-card red"><div class="stat-icon si-red">❌</div><div class="stat-n">${absent + onLeave}</div><div class="stat-l">Absent / On Leave</div></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">📊 Employee Attendance Rate</div>
+      <div class="chart-bars">
+        ${empStats.map(s => `
+          <div class="chart-bar-row">
+            <div class="chart-bar-label">${s.name}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${s.rate}%" style="width:0;background:${s.rate>=90?'var(--green)':s.rate>=70?'var(--amber)':'var(--red)'};">${s.rate}%</div></div>
+            <div class="chart-bar-value">${s.present}/${s.total}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="tc-header">
+        <span class="tc-title">Detailed Attendance Breakdown</span>
+        <button class="tb-btn" onclick="exportAttendanceCSV()">📥 Export CSV</button>
+      </div>
+      <table><thead><tr><th>Employee</th><th>Department</th><th>Present Days</th><th>Late Count</th><th>Attendance %</th><th>Rating</th></tr></thead>
+      <tbody>${empStats.map(s => `<tr>
+        <td style="font-weight:600;">${s.name}</td>
+        <td><span style="background:${DEPT_COLORS[s.dept]||'#e5e7eb'};color:${DEPT_TEXT[s.dept]||'#374151'};padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;">${s.dept}</span></td>
+        <td>${s.present}</td><td style="color:${s.lateCount>0?'var(--amber)':'var(--muted)'}">${s.lateCount}</td>
+        <td style="font-weight:600;">${s.rate}%</td>
+        <td><span class="pill ${s.rate>=90?'pill-approved':s.rate>=70?'pill-pending':'pill-rejected'}">${s.rate>=90?'Excellent':s.rate>=70?'Good':'Needs Improvement'}</span></td>
+      </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function renderPayrollReport(){
+  const data = generatePayrollDataForMonth();
+  const totalGross = data.reduce((s,d)=>s+d.gross,0);
+  const totalNet = data.reduce((s,d)=>s+d.net,0);
+  const totalOT = data.reduce((s,d)=>s+d.otAmount,0);
+  const totalDeductions = data.reduce((s,d)=>s+d.deductions,0);
+  const avgSalary = employees.length ? Math.round(totalNet/employees.length) : 0;
+
+  // Dept breakdown
+  const deptCost = {};
+  data.forEach(d => {
+    const emp = employees.find(e=>e.id===d.empId);
+    if(emp){ deptCost[emp.dept] = (deptCost[emp.dept]||0) + d.net; }
+  });
+  const maxCost = Math.max(...Object.values(deptCost), 1);
+  const deptColors = ['var(--blue)','var(--green)','var(--amber)','var(--purple)','var(--teal)','var(--red)','#6366f1'];
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card blue"><div class="stat-icon si-blue">💰</div><div class="stat-n">AED ${totalNet.toLocaleString()}</div><div class="stat-l">Total Net Payroll</div></div>
+      <div class="stat-card green"><div class="stat-icon si-green">📊</div><div class="stat-n">AED ${avgSalary.toLocaleString()}</div><div class="stat-l">Average Net Salary</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">⏰</div><div class="stat-n">AED ${totalOT.toLocaleString()}</div><div class="stat-l">Total Overtime</div></div>
+      <div class="stat-card red"><div class="stat-icon si-red">📉</div><div class="stat-n">AED ${totalDeductions.toLocaleString()}</div><div class="stat-l">Total Deductions</div></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">🏢 Department-wise Salary Cost — ${getPayrollMonthLabel()}</div>
+      <div class="chart-bars">
+        ${Object.entries(deptCost).map(([dept,cost],i) => `
+          <div class="chart-bar-row">
+            <div class="chart-bar-label">${dept}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(cost/maxCost*100)}%" style="width:0;background:${deptColors[i%deptColors.length]};">AED ${cost.toLocaleString()}</div></div>
+            <div class="chart-bar-value">AED ${cost.toLocaleString()}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="tc-header"><span class="tc-title">Payroll Breakdown by Employee</span><button class="tb-btn" onclick="exportPayrollCSV()">📥 Export CSV</button></div>
+      <table><thead><tr><th>Employee</th><th>Basic</th><th>Allowances</th><th>Overtime</th><th>Deductions</th><th>Net Pay</th></tr></thead>
+      <tbody>${data.map(d => {
+        const emp = employees.find(e=>e.id===d.empId);
+        return `<tr><td style="font-weight:600;">${emp?.name||''}</td><td>AED ${d.basic.toLocaleString()}</td><td>AED ${(d.housing+d.transport).toLocaleString()}</td><td style="color:var(--green);">AED ${d.otAmount.toLocaleString()}</td><td style="color:var(--red);">AED ${d.deductions.toLocaleString()}</td><td style="font-weight:700;color:var(--blue);">AED ${d.net.toLocaleString()}</td></tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+}
+
+function renderEmployeeReport(){
+  // Nationality breakdown
+  const natCount = {};
+  employees.forEach(e => { natCount[e.nat] = (natCount[e.nat]||0)+1; });
+  const maxNat = Math.max(...Object.values(natCount), 1);
+  const natColors = ['var(--blue)','var(--green)','var(--amber)','var(--purple)','var(--teal)','var(--red)','#6366f1'];
+
+  // Dept breakdown
+  const deptCount = {};
+  employees.forEach(e => { deptCount[e.dept] = (deptCount[e.dept]||0)+1; });
+
+  // Tenure
+  const tenures = employees.map(e => {
+    const years = ((new Date()-new Date(e.join))/(365.25*24*60*60*1000)).toFixed(1);
+    return {name:e.name, years:parseFloat(years), dept:e.dept, join:e.join};
+  }).sort((a,b) => b.years - a.years);
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card blue"><div class="stat-icon si-blue">👥</div><div class="stat-n">${employees.length}</div><div class="stat-l">Total Headcount</div></div>
+      <div class="stat-card green"><div class="stat-icon si-green">🌍</div><div class="stat-n">${Object.keys(natCount).length}</div><div class="stat-l">Nationalities</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">🏢</div><div class="stat-n">${Object.keys(deptCount).length}</div><div class="stat-l">Departments</div></div>
+      <div class="stat-card purple"><div class="stat-icon si-purple">📅</div><div class="stat-n">${tenures.length?tenures[0].years+'y':0}</div><div class="stat-l">Longest Tenure</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="chart-container">
+        <div class="chart-title">🌍 Employees by Nationality</div>
+        <div class="chart-bars">
+          ${Object.entries(natCount).sort((a,b)=>b[1]-a[1]).map(([nat,count],i) => `
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">${nat}</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(count/maxNat*100)}%" style="width:0;background:${natColors[i%natColors.length]};">${count}</div></div>
+              <div class="chart-bar-value">${count}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">🏢 Employees by Department</div>
+        <div class="chart-bars">
+          ${Object.entries(deptCount).sort((a,b)=>b[1]-a[1]).map(([dept,count],i) => `
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">${dept}</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(count/Math.max(...Object.values(deptCount),1)*100)}%" style="width:0;background:${DEPT_TEXT[dept]||natColors[i%natColors.length]};">${count}</div></div>
+              <div class="chart-bar-value">${count}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="table-card" style="margin-top:16px;">
+      <div class="tc-header"><span class="tc-title">Employee Tenure Ranking</span></div>
+      <table><thead><tr><th>Rank</th><th>Employee</th><th>Department</th><th>Join Date</th><th>Tenure</th></tr></thead>
+      <tbody>${tenures.map((t,i) => `<tr>
+        <td style="font-weight:600;color:var(--muted);">#${i+1}</td>
+        <td style="font-weight:600;">${t.name}</td>
+        <td><span style="background:${DEPT_COLORS[t.dept]||'#e5e7eb'};color:${DEPT_TEXT[t.dept]||'#374151'};padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;">${t.dept}</span></td>
+        <td style="font-size:0.8rem;">${t.join}</td>
+        <td style="font-weight:600;color:var(--blue);">${t.years} years</td>
+      </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function renderLeaveReport(){
+  const approved = leaveRequests.filter(l=>l.status==='approved');
+  const pending = leaveRequests.filter(l=>l.status==='pending');
+  const rejected = leaveRequests.filter(l=>l.status==='rejected');
+  const totalDays = approved.reduce((s,l)=>s+l.days,0);
+
+  // By type
+  const byType = {};
+  leaveRequests.forEach(l => { byType[l.type] = (byType[l.type]||0) + l.days; });
+  const maxDays = Math.max(...Object.values(byType), 1);
+  const typeColors = ['var(--blue)','var(--amber)','var(--red)','var(--green)','var(--purple)','var(--teal)'];
+
+  // By employee
+  const byEmp = {};
+  approved.forEach(l => {
+    const emp = employees.find(e=>e.id===l.empId);
+    if(emp) byEmp[emp.name] = (byEmp[emp.name]||0) + l.days;
+  });
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card green"><div class="stat-icon si-green">✅</div><div class="stat-n">${approved.length}</div><div class="stat-l">Approved Leaves</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">⏳</div><div class="stat-n">${pending.length}</div><div class="stat-l">Pending Requests</div></div>
+      <div class="stat-card red"><div class="stat-icon si-red">✗</div><div class="stat-n">${rejected.length}</div><div class="stat-l">Rejected</div></div>
+      <div class="stat-card blue"><div class="stat-icon si-blue">📅</div><div class="stat-n">${totalDays}</div><div class="stat-l">Total Days Approved</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="chart-container">
+        <div class="chart-title">📊 Leave Days by Type</div>
+        <div class="chart-bars">
+          ${Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([type,days],i) => `
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">${type}</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(days/maxDays*100)}%" style="width:0;background:${typeColors[i%typeColors.length]};">${days}d</div></div>
+              <div class="chart-bar-value">${days} days</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">👤 Leave Days by Employee (Approved)</div>
+        <div class="chart-bars">
+          ${Object.entries(byEmp).sort((a,b)=>b[1]-a[1]).map(([name,days],i) => {
+            const maxE = Math.max(...Object.values(byEmp),1);
+            return `
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">${name}</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(days/maxE*100)}%" style="width:0;background:${typeColors[i%typeColors.length]};">${days}d</div></div>
+              <div class="chart-bar-value">${days} days</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="table-card" style="margin-top:16px;">
+      <div class="tc-header"><span class="tc-title">All Leave Requests</span></div>
+      <table><thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th></tr></thead>
+      <tbody>${leaveRequests.map(l => {
+        const emp = employees.find(e=>e.id===l.empId);
+        const pc = {approved:'pill-approved',pending:'pill-pending',rejected:'pill-rejected'}[l.status];
+        return `<tr><td style="font-weight:600;">${emp?.name||''}</td><td>${l.type}</td><td>${l.from}</td><td>${l.to}</td><td style="font-weight:600;">${l.days}</td><td><span class="pill ${pc}">${l.status.charAt(0).toUpperCase()+l.status.slice(1)}</span></td></tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+}
+
+function renderDeptReport(){
+  const deptData = {};
+  employees.forEach(e => {
+    if(!deptData[e.dept]) deptData[e.dept] = {count:0, totalBasic:0, totalCost:0, employees:[]};
+    deptData[e.dept].count++;
+    deptData[e.dept].totalBasic += e.basic;
+    deptData[e.dept].totalCost += e.basic + e.housing + e.transport;
+    deptData[e.dept].employees.push(e.name);
+  });
+
+  const maxCost = Math.max(...Object.values(deptData).map(d=>d.totalCost), 1);
+  const deptColors = ['var(--blue)','var(--green)','var(--amber)','var(--purple)','var(--teal)','var(--red)','#6366f1'];
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card blue"><div class="stat-icon si-blue">🏢</div><div class="stat-n">${Object.keys(deptData).length}</div><div class="stat-l">Active Departments</div></div>
+      <div class="stat-card green"><div class="stat-icon si-green">👥</div><div class="stat-n">${employees.length}</div><div class="stat-l">Total Headcount</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">💰</div><div class="stat-n">AED ${Object.values(deptData).reduce((s,d)=>s+d.totalCost,0).toLocaleString()}</div><div class="stat-l">Total Monthly Cost</div></div>
+      <div class="stat-card purple"><div class="stat-icon si-purple">📊</div><div class="stat-n">AED ${employees.length?Math.round(Object.values(deptData).reduce((s,d)=>s+d.totalCost,0)/employees.length).toLocaleString():0}</div><div class="stat-l">Avg. Cost Per Employee</div></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">💰 Department Monthly Cost Comparison</div>
+      <div class="chart-bars">
+        ${Object.entries(deptData).sort((a,b)=>b[1].totalCost-a[1].totalCost).map(([dept,d],i) => `
+          <div class="chart-bar-row">
+            <div class="chart-bar-label">${dept}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" data-width="${Math.round(d.totalCost/maxCost*100)}%" style="width:0;background:${deptColors[i%deptColors.length]};">AED ${d.totalCost.toLocaleString()}</div></div>
+            <div class="chart-bar-value">${d.count} staff</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="table-card" style="margin-top:16px;">
+      <div class="tc-header"><span class="tc-title">Department Summary</span></div>
+      <table><thead><tr><th>Department</th><th>Headcount</th><th>Total Basic</th><th>Total Cost</th><th>Avg. Salary</th><th>Team</th></tr></thead>
+      <tbody>${Object.entries(deptData).map(([dept,d]) => `<tr>
+        <td><span style="background:${DEPT_COLORS[dept]||'#e5e7eb'};color:${DEPT_TEXT[dept]||'#374151'};padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;">${dept}</span></td>
+        <td style="font-weight:600;">${d.count}</td>
+        <td>AED ${d.totalBasic.toLocaleString()}</td>
+        <td style="font-weight:600;color:var(--blue);">AED ${d.totalCost.toLocaleString()}</td>
+        <td>AED ${Math.round(d.totalCost/d.count).toLocaleString()}</td>
+        <td style="font-size:0.75rem;color:var(--muted);">${d.employees.join(', ')}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function renderComplianceReport(){
+  // Visa expiry check
+  const now = new Date();
+  const visaAlerts = employees.map(e => {
+    const diff = e.visa ? Math.floor((new Date(e.visa)-now)/(1000*60*60*24)) : 999;
+    return {name:e.name, dept:e.dept, visa:e.visa, daysLeft:diff, severity:diff<30?'critical':diff<90?'warning':'ok'};
+  }).sort((a,b) => a.daysLeft - b.daysLeft);
+
+  const critical = visaAlerts.filter(v=>v.severity==='critical').length;
+  const warning = visaAlerts.filter(v=>v.severity==='warning').length;
+
+  // Gratuity liability
+  const gratLiability = employees.reduce((total,e) => {
+    const years = (now - new Date(e.join))/(365.25*24*60*60*1000);
+    const daily = e.basic/30;
+    let days = years<=5 ? 21*years : 21*5+30*(years-5);
+    return total + daily*days;
+  }, 0);
+
+  // WPS status
+  const key = getPayrollKey();
+  const wpsStat = wpsStatus[key] || 'draft';
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card ${critical>0?'red':'green'}"><div class="stat-icon ${critical>0?'si-red':'si-green'}">${critical>0?'⚠️':'✅'}</div><div class="stat-n">${critical}</div><div class="stat-l">Critical Visa Expiries (&lt;30d)</div></div>
+      <div class="stat-card amber"><div class="stat-icon si-amber">⏳</div><div class="stat-n">${warning}</div><div class="stat-l">Visa Warnings (&lt;90d)</div></div>
+      <div class="stat-card blue"><div class="stat-icon si-blue">💰</div><div class="stat-n">AED ${Math.round(gratLiability).toLocaleString()}</div><div class="stat-l">Total Gratuity Liability</div></div>
+      <div class="stat-card teal"><div class="stat-icon si-teal">📤</div><div class="stat-n">${wpsStat.charAt(0).toUpperCase()+wpsStat.slice(1)}</div><div class="stat-l">WPS Status (${getPayrollKey()})</div></div>
+    </div>
+    <div class="table-card" style="margin-bottom:16px;">
+      <div class="tc-header"><span class="tc-title">🛂 Visa Expiry Status</span></div>
+      <table><thead><tr><th>Employee</th><th>Department</th><th>Visa Expiry</th><th>Days Remaining</th><th>Status</th><th>Action Required</th></tr></thead>
+      <tbody>${visaAlerts.map(v => `<tr>
+        <td style="font-weight:600;">${v.name}</td>
+        <td><span style="background:${DEPT_COLORS[v.dept]||'#e5e7eb'};color:${DEPT_TEXT[v.dept]||'#374151'};padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;">${v.dept}</span></td>
+        <td>${v.visa||'—'}</td>
+        <td style="font-weight:600;color:${v.severity==='critical'?'var(--red)':v.severity==='warning'?'var(--amber)':'var(--green)'};">${v.daysLeft} days</td>
+        <td><span class="pill ${v.severity==='critical'?'pill-rejected':v.severity==='warning'?'pill-pending':'pill-approved'}">${v.severity==='critical'?'⚠ Critical':v.severity==='warning'?'⏳ Expiring Soon':'✓ Valid'}</span></td>
+        <td style="font-size:0.75rem;color:var(--muted);">${v.severity==='critical'?'Immediate renewal required':v.severity==='warning'?'Schedule renewal':'No action needed'}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+    <div class="table-card">
+      <div class="tc-header"><span class="tc-title">💰 End of Service Gratuity Liability</span></div>
+      <table><thead><tr><th>Employee</th><th>Join Date</th><th>Years of Service</th><th>Basic Salary</th><th>Estimated Gratuity</th></tr></thead>
+      <tbody>${employees.map(e => {
+        const years = ((now - new Date(e.join))/(365.25*24*60*60*1000));
+        const daily = e.basic/30;
+        let days = years<=5 ? 21*years : 21*5+30*(years-5);
+        const grat = Math.round(daily*days);
+        return `<tr>
+          <td style="font-weight:600;">${e.name}</td><td>${e.join}</td>
+          <td>${years.toFixed(1)} yrs</td><td>AED ${e.basic.toLocaleString()}</td>
+          <td style="font-weight:700;color:var(--blue);">AED ${grat.toLocaleString()}</td>
+        </tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+}
+
+// ══════════════════════════════════════════
+// ── SETTINGS MODULE ──
+// ══════════════════════════════════════════
+function showSettingsTab(tab, el){
+  document.querySelectorAll('.settings-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.settings-nav-item').forEach(n=>n.classList.remove('active'));
+  const panel = document.getElementById('settings-'+tab);
+  if(panel) panel.classList.add('active');
+  if(el) el.classList.add('active');
+  if(tab==='departments') renderDeptSettings();
+  if(tab==='data') updateStorageInfo();
+}
+
+function loadSettings(){
+  const saved = localStorage.getItem('hrpro_settings');
+  if(saved){
+    try{
+      const parsed = JSON.parse(saved);
+      settings = {...settings, ...parsed};
+    } catch(e){}
+  }
+  // Populate fields
+  const setVal = (id,val) => { const el = document.getElementById(id); if(el) el.value = val; };
+  const setChk = (id,val) => { const el = document.getElementById(id); if(el) el.checked = val; };
+  // Company
+  setVal('set-company-name', settings.company.name);
+  setVal('set-trade-license', settings.company.license);
+  setVal('set-trn', settings.company.trn);
+  setVal('set-location', settings.company.location);
+  setVal('set-email', settings.company.email);
+  setVal('set-phone', settings.company.phone);
+  setVal('set-mol-id', settings.company.molId);
+  setVal('set-bank-code', settings.company.bankCode);
+  // Hours
+  setVal('set-hours-day', settings.hours.perDay);
+  setVal('set-days-week', settings.hours.daysPerWeek);
+  setVal('set-checkin-time', settings.hours.checkinTime);
+  setVal('set-grace', settings.hours.grace);
+  setVal('set-ramadan-hours', settings.hours.ramadanHours);
+  setVal('set-friday-half', settings.hours.fridayHalf);
+  setVal('set-break-mins', settings.hours.breakMins);
+  setVal('set-week-start', settings.hours.weekStart);
+  // Salary
+  setVal('set-housing-pct', settings.salary.housingPct);
+  setVal('set-transport-default', settings.salary.transportDefault);
+  setVal('set-ot-weekday', settings.salary.otWeekday);
+  setVal('set-ot-holiday', settings.salary.otHoliday);
+  setVal('set-pay-cycle', settings.salary.payCycle);
+  setVal('set-pay-method', settings.salary.payMethod);
+  setVal('set-bank-name', settings.salary.bankName);
+  setVal('set-bank-account', settings.salary.bankAccount);
+  // Notifications
+  setChk('set-notif-toast', settings.notifications.toast);
+  setChk('set-notif-visa', settings.notifications.visa);
+  setChk('set-notif-leave', settings.notifications.leave);
+  setChk('set-notif-payroll', settings.notifications.payroll);
+  setChk('set-notif-whatsapp', settings.notifications.whatsapp);
+  // Data
+  setChk('set-autosave', settings.autosave);
+}
+
+function saveSettings(section){
+  const getVal = id => document.getElementById(id)?.value || '';
+  const getChk = id => document.getElementById(id)?.checked || false;
+  const getNum = id => parseFloat(document.getElementById(id)?.value) || 0;
+
+  switch(section){
+    case 'company':
+      settings.company = {name:getVal('set-company-name'),license:getVal('set-trade-license'),trn:getVal('set-trn'),location:getVal('set-location'),email:getVal('set-email'),phone:getVal('set-phone'),molId:getVal('set-mol-id'),bankCode:getVal('set-bank-code')};
+      // Update sidebar company name
+      document.querySelector('.sb-user-role').textContent = 'Admin · '+settings.company.name;
+      break;
+    case 'hours':
+      settings.hours = {perDay:getNum('set-hours-day'),daysPerWeek:getVal('set-days-week'),checkinTime:getVal('set-checkin-time'),grace:getNum('set-grace'),ramadanHours:getNum('set-ramadan-hours'),fridayHalf:getVal('set-friday-half'),breakMins:getNum('set-break-mins'),weekStart:getVal('set-week-start')};
+      break;
+    case 'salary':
+      settings.salary = {housingPct:getNum('set-housing-pct'),transportDefault:getNum('set-transport-default'),otWeekday:getNum('set-ot-weekday'),otHoliday:getNum('set-ot-holiday'),payCycle:getVal('set-pay-cycle'),payMethod:getVal('set-pay-method'),bankName:getVal('set-bank-name'),bankAccount:getVal('set-bank-account')};
+      break;
+    case 'notifications':
+      settings.notifications = {toast:getChk('set-notif-toast'),visa:getChk('set-notif-visa'),leave:getChk('set-notif-leave'),payroll:getChk('set-notif-payroll'),whatsapp:getChk('set-notif-whatsapp')};
+      break;
+  }
+  localStorage.setItem('hrpro_settings', JSON.stringify(settings));
+  showToast('✓ Settings saved successfully');
+}
+
+function renderDeptSettings(){
+  const tagsArea = document.getElementById('dept-tags-area');
+  tagsArea.innerHTML = settings.departments.map(d =>
+    `<span class="dept-tag" style="background:${DEPT_COLORS[d]||'#e5e7eb'};color:${DEPT_TEXT[d]||'#374151'};">${d} <span class="remove-dept" onclick="removeDepartment('${d}')">✕</span></span>`
+  ).join('');
+
+  const headcountArea = document.getElementById('dept-headcount-area');
+  const deptCount = {};
+  settings.departments.forEach(d => deptCount[d] = 0);
+  employees.forEach(e => { if(deptCount[e.dept]!==undefined) deptCount[e.dept]++; });
+  headcountArea.innerHTML = `<div class="chart-bars">${Object.entries(deptCount).map(([dept,count]) => `
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">${dept}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${Math.round(count/Math.max(employees.length,1)*100)}%;background:${DEPT_TEXT[dept]||'var(--blue)'};">${count}</div></div>
+      <div class="chart-bar-value">${count} staff</div>
+    </div>
+  `).join('')}</div>`;
+}
+
+function addDepartment(){
+  const input = document.getElementById('set-new-dept');
+  const name = input.value.trim();
+  if(!name){ showToast('Please enter department name'); return; }
+  if(settings.departments.includes(name)){ showToast('Department already exists'); return; }
+  settings.departments.push(name);
+  if(!DEPT_COLORS[name]){ DEPT_COLORS[name] = '#e5e7eb'; DEPT_TEXT[name] = '#374151'; }
+  input.value = '';
+  renderDeptSettings();
+  localStorage.setItem('hrpro_settings', JSON.stringify(settings));
+  showToast('✓ Department "'+name+'" added');
+}
+
+function removeDepartment(name){
+  const empCount = employees.filter(e=>e.dept===name).length;
+  if(empCount > 0){ showToast(`Cannot remove "${name}" — ${empCount} employees assigned`); return; }
+  settings.departments = settings.departments.filter(d=>d!==name);
+  renderDeptSettings();
+  localStorage.setItem('hrpro_settings', JSON.stringify(settings));
+  showToast('Department "'+name+'" removed');
+}
+
+function updateStorageInfo(){
+  const el = document.getElementById('storage-info');
+  if(!el) return;
+  let totalSize = 0;
+  for(let key in localStorage){
+    if(localStorage.hasOwnProperty(key) && key.startsWith('hrpro_')){
+      totalSize += localStorage[key].length * 2; // UTF-16
+    }
+  }
+  const kb = (totalSize/1024).toFixed(1);
+  el.textContent = `Using ${kb} KB of localStorage · Employees: ${employees.length} · Leave Requests: ${leaveRequests.length} · Payroll Months: ${Object.keys(payrollData).length}`;
+}
+
+// ══════════════════════════════════════════
+// ── DATA MANAGEMENT ──
+// ══════════════════════════════════════════
+function exportAllData(){
+  const data = { employees, attendanceLog, leaveRequests, payrollData, wpsStatus, settings, exportDate: new Date().toISOString(), version: '2.0' };
+  const json = JSON.stringify(data, null, 2);
+  downloadFile(json, `HRPro_Backup_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+  showToast('✓ All data exported successfully');
+}
+
+function importData(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(data.employees) employees = data.employees;
+      if(data.leaveRequests) leaveRequests = data.leaveRequests;
+      if(data.payrollData) payrollData = data.payrollData;
+      if(data.wpsStatus) wpsStatus = data.wpsStatus;
+      if(data.settings) settings = {...settings, ...data.settings};
+      // Re-render everything
+      renderEmployees(); renderAttendance(); renderLeave(); updateDashboard();
+      loadSettings();
+      autoSave();
+      showToast('✓ Data imported successfully — '+employees.length+' employees loaded');
+    } catch(err){
+      showToast('Error importing data: Invalid JSON file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function resetAllData(){
+  if(!confirm('⚠️ This will delete ALL data and reset to factory defaults.\n\nAre you sure?')) return;
+  localStorage.removeItem('hrpro_settings');
+  localStorage.removeItem('hrpro_employees');
+  localStorage.removeItem('hrpro_leaves');
+  localStorage.removeItem('hrpro_payroll');
+  location.reload();
+}
+
+function toggleAutosave(){
+  settings.autosave = document.getElementById('set-autosave')?.checked || false;
+  localStorage.setItem('hrpro_settings', JSON.stringify(settings));
+  showToast(settings.autosave ? '✓ Auto-save enabled' : 'Auto-save disabled');
+}
+
+function autoSave(){
+  if(!settings.autosave) return;
+  localStorage.setItem('hrpro_employees', JSON.stringify(employees));
+  localStorage.setItem('hrpro_leaves', JSON.stringify(leaveRequests));
+  localStorage.setItem('hrpro_payroll', JSON.stringify({payrollData, wpsStatus}));
+}
+
+function loadFromStorage(){
+  try{
+    const emp = localStorage.getItem('hrpro_employees');
+    if(emp) employees = JSON.parse(emp);
+    const leaves = localStorage.getItem('hrpro_leaves');
+    if(leaves) leaveRequests = JSON.parse(leaves);
+    const payroll = localStorage.getItem('hrpro_payroll');
+    if(payroll){ const p = JSON.parse(payroll); payrollData = p.payrollData||{}; wpsStatus = p.wpsStatus||{}; }
+  } catch(e){}
+}
+
+// ══════════════════════════════════════════
+// ── UTILITY FUNCTIONS ──
+// ══════════════════════════════════════════
+function downloadFile(content, filename, type){
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════════════════════
+// ── MODAL UTILS ──
+// ══════════════════════════════════════════
+function openModal(id){
+  if(id==='add-employee') document.getElementById('ne-id').value='EMP'+String(employees.length+1).padStart(3,'0');
+  if(id==='apply-leave') populateLeaveEmpSelect();
+  document.getElementById('modal-'+id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open');document.body.style.overflow='';}
+function closeModalBg(e,id){if(e.target===document.getElementById('modal-'+id))closeModal(id);}
+
+// ══════════════════════════════════════════
+// ── VIEW SWITCH ──
+// ══════════════════════════════════════════
+function showView(name,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const titles={dashboard:'Dashboard',employees:'Employees',attendance:'Attendance',leave:'Leave Management',payroll:'Payroll & WPS',uaelaw:'UAE Labour Law',reports:'Reports',settings:'Settings'};
+  document.getElementById('tb-title').textContent=titles[name]||name;
+  if(name==='payroll') renderPayroll();
+  if(name==='leave') renderLeave();
+  if(name==='reports') renderCurrentReport();
+  if(name==='settings'){ loadSettings(); renderDeptSettings(); }
+}
+
+// ══════════════════════════════════════════
+// ── TOAST ──
+// ══════════════════════════════════════════
+function showToast(msg){
+  if(settings.notifications && !settings.notifications.toast) return;
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ══════════════════════════════════════════
+// ── INIT ──
+// ══════════════════════════════════════════
+loadFromStorage();
+loadSettings();
+setInterval(updateClock,1000); updateClock();
+renderEmployees(); renderAttendance(); renderLeave(); updateDashboard();
+document.getElementById('tb-date').textContent = new Date().toLocaleDateString('en-AE',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+document.getElementById('today-label').textContent = new Date().toLocaleDateString('en-AE',{weekday:'long',month:'long',day:'numeric'});
+</script>
+</body>
+</html>
